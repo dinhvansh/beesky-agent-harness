@@ -2,18 +2,18 @@
 
 Mục tiêu là cho người phụ trách nghiệp vụ xem luồng hoạt động và bằng chứng trước khi nghiệm thu. Mười thành phần dưới đây mô tả năng lực của hệ thống. Bảo mật, quyền truy cập, ngân sách và trách nhiệm phê duyệt áp dụng cho cả mười.
 
-| Thành phần | Bản 0.3 | Bước tiếp theo |
+| Thành phần | Bản 0.4 | Bước tiếp theo |
 |---|---|---|
-| Context Engineering | Đọc hướng dẫn, task, HEAD và phạm vi thay đổi | Ngữ cảnh theo dự án [#5](https://github.com/dinhvansh/beesky-agent-harness/issues/5) |
+| Context Engineering | context đọc task, quyết định, phiên trước và phát hiện SHA cũ | Ngữ cảnh theo dự án [#5](https://github.com/dinhvansh/beesky-agent-harness/issues/5) |
 | Rules & Instructions | AGENTS.md và quy tắc phân vai được đọc thủ công | Tách chính sách được bảo vệ khỏi PR, #1 |
-| Skills | Có hướng dẫn verify, chưa có cơ chế tự chọn | Bổ sung kiểm tra ảnh theo #3 |
-| Architecture Constraints | Giới hạn đường dẫn được thay đổi | Kiểm tra phụ thuộc module, #4 |
+| Skills | 8 skill CLI và MCP, định tuyến theo loại việc và lỗi | Bổ sung kiểm tra ảnh theo #3 |
+| Architecture Constraints | Quy tắc import Python và JS/TS, ngoại lệ có hạn | Kiểm tra phụ thuộc module, #4 |
 | Development Workflow | Quy trình PR, biểu mẫu và CI | Thử với Paperclip, #7 |
-| Testing | Unit, Git tạm, Playwright ba kích thước, MCP, REST | Thử thêm ca ngoài kịch bản, #3 |
-| Feedback Loop | Trả nguyên nhân và hướng dẫn chạy lại | Gắn lỗi với kiểm thử hồi quy, #6 |
-| Code Review | Kiểm tra khai báo người duyệt và bằng chứng | Xác thực người duyệt trên GitHub, #1 và #6 |
-| Memory | Lưu hồ sơ theo việc và mẫu bàn giao | Quyết định kiến trúc và khôi phục phiên, #5 |
-| Quality Gates | Kiểm tra SHA, phạm vi, UI, bảy báo cáo bảo mật | Tự thu và đối chiếu báo cáo với CI, #1 và #2 |
+| Testing | 38 unit test, Git tạm, Playwright ba kích thước, MCP, REST và lab dropdown | Thử thêm ca ngoài kịch bản, #3 |
+| Feedback Loop | checkpoint dừng hai lần lỗi lặp | Gắn lỗi với kiểm thử hồi quy, #6 |
+| Code Review | Có thể đối chiếu GitHub theo PR, HEAD và reviewer tin cậy | Xác thực người duyệt trên GitHub, #1 và #6 |
+| Memory | session.json, handoff và quyết định theo việc | Quyết định kiến trúc và khôi phục phiên, #5 |
+| Quality Gates | Kiểm tra hồ sơ và nhập 3 định dạng báo cáo đã có | Tự thu và đối chiếu báo cáo với CI, #1 và #2 |
 
 ## Thứ tự thực hiện
 

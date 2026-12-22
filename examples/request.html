@@ -1,0 +1,20 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đề nghị công tác · BeeSky Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f8;color:#16243a;font:16px/1.5 Arial,sans-serif}header{background:#18243a;color:white;padding:19px 6%;font-weight:bold}header b{color:#ffd363}main{margin:5vh auto;width:min(92%,660px)}article{padding:24px;background:white;border:1px solid #dae1ec;border-radius:16px}h1{font-size:26px}small{letter-spacing:1px;color:#4f6179}button,input{font:inherit;padding:12px;border-radius:9px;border:1px solid #bcc7d5;background:white;color:inherit;cursor:pointer}input,button[aria-controls]{width:100%;text-align:left;margin:7px 0 17px}button:focus-visible{outline:3px solid #1260bd}section{position:relative}#teams{position:absolute;top:57px;left:0;width:100%;background:white;padding:6px;border:1px solid #ccd5e1;border-radius:9px;box-shadow:0 9px 25px #12223b24}#teams button{display:block;width:100%;border:0;text-align:left}#teams button:hover{background:#edf4ff}#send{background:#175dbb;color:white}footer{display:flex;justify-content:space-between;gap:8px}[role=status]{color:#17604c;min-height:24px}
+</style>
+<header><b>BeeSky</b> &nbsp; / &nbsp; Văn phòng thử nghiệm</header>
+<main><small>ĐỀ NGHỊ &nbsp; / &nbsp; DỮ LIỆU GIẢ</small><h1>Tạo đề nghị công tác</h1>
+<article>Phòng ban<section><button id="team" aria-expanded="false" aria-controls="teams">Chọn phòng ban ▾</button><div id="teams" hidden><button>Kinh doanh</button><button>Kế toán</button></div></section>
+<label>Điểm đến<input id="place" placeholder="Nhập tỉnh hoặc thành phố" required></label>
+<footer><button id="clear">Làm lại</button><button id="send">Gửi đề nghị</button></footer>
+<p role="status" id="msg" data-qa-assert></p></article></main>
+<script>
+const team=document.querySelector('#team'),teams=document.querySelector('#teams'),place=document.querySelector('#place'),msg=document.querySelector('#msg');
+function show(open){teams.hidden=!open;team.setAttribute('aria-expanded',String(open))}
+team.onclick=()=>show(teams.hidden);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){show(false);team.focus()}});
+teams.onclick=e=>{if(e.target.tagName==='BUTTON'){team.textContent=e.target.textContent;show(false)}}
+document.querySelector('#clear').onclick=()=>{team.textContent='Chọn phòng ban ▾';place.value='';msg.textContent='';show(false)}
+document.querySelector('#send').onclick=()=>{show(false);msg.textContent=team.textContent.includes('▾')?'Vui lòng chọn phòng ban':!place.value.trim()?'Vui lòng nhập điểm đến':'Đã gửi đề nghị'};
+</script></html>

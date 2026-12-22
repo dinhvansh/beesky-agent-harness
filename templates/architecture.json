@@ -1,0 +1,1 @@
+{"rules":[{"glob":"*.py","deny":["browser","services"],"exceptions":[]},{"glob":"*.tsx","deny":["axios","@app/api"],"exceptions":[]}]}

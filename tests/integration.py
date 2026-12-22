@@ -57,7 +57,8 @@ async def run(d):
         async with stdio_client(params) as pipes:
             async with ClientSession(*pipes) as client:
                 await client.initialize()
-                assert [t.name for t in (await client.list_tools()).tools]==['beesky_check']
+                assert [t.name for t in (await client.list_tools()).tools]==['beesky_check','beesky_skill']
+                assert 'beesky-ui' in (await client.call_tool('beesky_skill',{'name':'ui'})).content[0].text
                 r=await client.call_tool('beesky_check',{})
                 assert json.loads(r.content[0].text)==result, r
                 print('MCP stdio OK',flush=True)

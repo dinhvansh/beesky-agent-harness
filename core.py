@@ -1,4 +1,4 @@
-"""BeeSky 0.2 | offline review assistant. Does not execute commands from input."""
+"""BeeSky 0.4 | offline review assistant. Does not execute commands from input."""
 import json
 import subprocess
 from pathlib import Path
@@ -47,4 +47,3 @@ def inspect_repo(base):
 
 def read(path):
     return json.loads(Path(path).read_text(encoding='utf8'))
-

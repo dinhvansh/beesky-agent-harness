@@ -33,3 +33,23 @@ jobs:
           python -m playwright install --with-deps chromium --only-shell
       - name: Browser, CLI, REST, bot and MCP integration
         run: python tests/integration.py
+      - name: Check Python boundaries
+        run: |
+          python - <<'PY'
+          from automation import architecture
+          from core import read, git
+          issues = architecture(read("examples/core-policy.json"), git("ls-files").splitlines())
+          if issues:
+              raise SystemExit(issues)
+          PY
+      - name: Reproduce mobile clipping, then verify the fix
+        run: python tests/ui_lab.py "$RUNNER_TEMP/lab"
+      - name: Exercise synthetic request and fail closed on missing evidence
+        run: python tests/pilot.py
+      - name: Retain synthetic UI comparison only
+        uses: actions/upload-artifact@v4
+        with:
+          name: beesky-ui-comparison
+          path: ${{ runner.temp }}/lab/BeeSky-UI-QA.html
+          if-no-files-found: error
+          retention-days: 7

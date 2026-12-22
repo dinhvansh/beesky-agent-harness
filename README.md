@@ -1,8 +1,12 @@
-# BeeSky Harness 0.3 · Kiểm tra trước khi bàn giao
+# BeeSky Harness 0.4 · Kiểm tra trước khi bàn giao
 
 [Roadmap](ROADMAP.md) · [Hướng dẫn bàn giao](docs/HANDOFF.md) · [Security Gate](SECURITY-GATE.md) · [CI](../../actions)
 
-**Chạy thử nhanh** bằng `python security_demo.py`. Xem SECURITY-GATE.md để chuẩn bị bảy báo cáo bắt buộc cho mọi task, kể cả việc không có UI. Các kết quả chạy thử mới nằm trong evidence/*-03.txt. Ảnh và trang demo UI được giữ từ v0.2.
+**Bắt đầu với lỗi mobile**. Sau khi cài môi trường bên dưới, chạy `python harness.py lab`. Mở đường dẫn HTML được in ở cuối để đối chiếu ảnh trước và sau. Kết quả dùng biểu mẫu công tác giả lập. Thư mục mặc định là beesky/state tính từ thư mục làm việc. Nên đặt BEESKY_STATE trỏ ra ngoài repo.
+
+[Chạy quy trình 0.4](docs/OPERATOR.md) · [Nguồn skill và giấy phép](docs/SOURCES.md)
+
+**Chạy thử kiểm tra hồ sơ** bằng `python security_demo.py`. Xem SECURITY-GATE.md để chuẩn bị bảy báo cáo bắt buộc cho mọi task, kể cả việc không có UI. Các kết quả chạy thử mới nằm trong evidence/*-03.txt. Ảnh và trang demo UI được giữ từ v0.2.
 
 Mở preview.html để thử bảng điều kiện minh họa. Để thấy trình duyệt thật hoạt động, dùng demo bên dưới. Mỗi tiến trình kiểm tra một repo và một công việc. Máy chạy kiểm thử tạo bằng chứng. CLI, MCP và REST đọc cùng một kết quả. Bot chỉ được đọc.
 
@@ -14,6 +18,8 @@ Dùng Git và Python 3.12. Từ thư mục beesky trên Linux hoặc macOS chạ
     source .venv/bin/activate
     python -m pip install -r requirements.txt
     python -m playwright install chromium
+    python tests/ui_lab.py state/lab
+    python tests/pilot.py
     python harness.py demo
     python -m unittest discover -s tests
     python tests/integration.py
@@ -53,7 +59,7 @@ Nếu đã có Chromium tương thích, có thể đặt BEESKY_CHROME thành đ
 ## Kết nối công cụ
 
 - Paperclip chọn process và thay đường dẫn theo adapters/paperclip.json. Lệnh check chạy một lần, mã khác 0 làm lần chạy báo lỗi. Đọc JSON trên stdout. Không cần cấp quyền deploy.
-- MCP stdio dùng mẫu adapters/mcp.json. Điều chỉnh định dạng theo client. Gọi beesky_check với {}. Hoặc chạy python /opt/beesky/harness.py mcp ngay từ gốc repo với biến môi trường ở trên.
+- MCP stdio dùng mẫu adapters/mcp.json. Điều chỉnh định dạng theo client. Gọi beesky_check với {} hoặc beesky_skill với {"name":"list"}. Hoặc chạy python /opt/beesky/harness.py mcp ngay từ gốc repo với biến môi trường ở trên.
 - REST trên cùng máy. Đặt BEESKY_TOKEN ngẫu nhiên trong môi trường riêng của dịch vụ và bot, không đưa vào prompt hoặc Git. Lệnh sau dùng shell POSIX. Chạy bot trong phiên có cùng token.
 
     export BEESKY_TOKEN="$(python -c 'import secrets; print(secrets.token_hex(32))')"

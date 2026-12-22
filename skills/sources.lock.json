@@ -1,0 +1,56 @@
+[
+  {
+    "repo": "obra/superpowers",
+    "rev": "522986dabe61efd8bee711a6ffe30df679cf6195",
+    "path": "skills/test-driven-development/SKILL.md",
+    "sha256": "64b03fce4aee5a97a93160cea8111f3ba13a17b7c001db4bd5836d67fd10705d"
+  },
+  {
+    "repo": "obra/superpowers",
+    "rev": "522986dabe61efd8bee711a6ffe30df679cf6195",
+    "path": "skills/systematic-debugging/SKILL.md",
+    "sha256": "4dde5f76c1be1fa303299b7396dfe628ea91ed46e77287886894192647ef7ea8"
+  },
+  {
+    "repo": "obra/superpowers",
+    "rev": "522986dabe61efd8bee711a6ffe30df679cf6195",
+    "path": "skills/verification-before-completion/SKILL.md",
+    "sha256": "2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3"
+  },
+  {
+    "repo": "obra/superpowers",
+    "rev": "522986dabe61efd8bee711a6ffe30df679cf6195",
+    "path": "skills/receiving-code-review/SKILL.md",
+    "sha256": "091df1629510af1b92fc4abd6f96732ebedb4cb2c0f3457e8f2740b0504a2438"
+  },
+  {
+    "repo": "walkinglabs/learn-harness-engineering",
+    "rev": "fe2c4ebd2010aa877b504e141437729296c934e8",
+    "path": "skills/harness-creator/SKILL.md",
+    "sha256": "6b152a8c5191fb3092f8371046e43846b8f42c60509c7c6eec282658beee81df"
+  },
+  {
+    "repo": "obra/superpowers",
+    "rev": "522986dabe61efd8bee711a6ffe30df679cf6195",
+    "path": "skills/test-driven-development/writing-good-tests.md",
+    "sha256": "51471c853306ff92ca8bb41dcaea05f31c0e46b03651f8f3c99754b7172f4ae1"
+  },
+  {
+    "repo": "obra/superpowers",
+    "rev": "522986dabe61efd8bee711a6ffe30df679cf6195",
+    "path": "skills/systematic-debugging/root-cause-tracing.md",
+    "sha256": "75b933b6a8c40bdb2031b10f21654395b56ec6ab6bc7b018c18d3fe57aeb7fb8"
+  },
+  {
+    "repo": "obra/superpowers",
+    "rev": "522986dabe61efd8bee711a6ffe30df679cf6195",
+    "path": "skills/systematic-debugging/condition-based-waiting.md",
+    "sha256": "e8318032f57e4c93727f426a4a54c7ece688b5e5303061f8bf987d0c926918bd"
+  },
+  {
+    "repo": "obra/superpowers",
+    "rev": "522986dabe61efd8bee711a6ffe30df679cf6195",
+    "path": "skills/systematic-debugging/defense-in-depth.md",
+    "sha256": "09859b8ddde6fc68802c82565308403f9e19dbd8014c9760be6160dcf25f6f41"
+  }
+]
