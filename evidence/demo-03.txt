@@ -1,0 +1,8 @@
+Dữ liệu giả lập · không quét dự án
+BLOCKED · Thiếu hồ sơ
+BLOCKED · Sai commit
+FAILED · CRITICAL
+FAILED · HIGH
+FAILED · MEDIUM
+REVIEW_READY · LOW
+REVIEW_READY · Đủ hồ sơ, chờ người duyệt

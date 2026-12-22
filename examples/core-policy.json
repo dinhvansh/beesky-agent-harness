@@ -1,0 +1,1 @@
+{"rules":[{"glob":"core.py","deny":["browser","services","harness","playwright","fastapi","mcp"]},{"glob":"security_gate.py","deny":["browser","services","harness","playwright"]}]}

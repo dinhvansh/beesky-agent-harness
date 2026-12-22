@@ -1,0 +1,58 @@
+{
+  "schema": "beesky-security-1",
+  "id": "",
+  "head": "",
+  "approved": false,
+  "reviewer": "",
+  "checks": {
+    "sast": {
+      "completed": false,
+      "source": "",
+      "sha256": "",
+      "open_count": 0,
+      "open": []
+    },
+    "dependencies": {
+      "completed": false,
+      "source": "",
+      "sha256": "",
+      "open_count": 0,
+      "open": []
+    },
+    "secrets": {
+      "completed": false,
+      "source": "",
+      "sha256": "",
+      "open_count": 0,
+      "open": []
+    },
+    "access": {
+      "completed": false,
+      "source": "",
+      "sha256": "",
+      "open_count": 0,
+      "open": []
+    },
+    "privacy": {
+      "completed": false,
+      "source": "",
+      "sha256": "",
+      "open_count": 0,
+      "open": []
+    },
+    "infrastructure": {
+      "completed": false,
+      "source": "",
+      "sha256": "",
+      "open_count": 0,
+      "open": []
+    },
+    "agent": {
+      "completed": false,
+      "source": "",
+      "sha256": "",
+      "open_count": 0,
+      "open": []
+    }
+  }
+}

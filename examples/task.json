@@ -1,0 +1,14 @@
+{
+  "id": "EO-01",
+  "goal": "Cho phép hủy đề nghị đang chờ duyệt trên điện thoại",
+  "author": "dev-01",
+  "allow": [
+    "frontend/requests/"
+  ],
+  "criteria": [
+    "Hủy thành công và tải lại",
+    "Giữ nguyên khi API lỗi",
+    "Thao tác ở 390px"
+  ],
+  "ui": true
+}

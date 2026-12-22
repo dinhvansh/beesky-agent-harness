@@ -1,0 +1,10 @@
+{
+  "adapterType":"process",
+  "adapterConfig":{
+    "command":"/opt/beesky/.venv/bin/python",
+    "args":["/opt/beesky/harness.py","check"],
+    "cwd":"/srv/project",
+    "env":{"BEESKY_STATE":"/srv/qa/EO-01","BEESKY_BASE":"origin/main"},
+    "timeoutSec":90
+  }
+}

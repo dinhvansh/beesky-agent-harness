@@ -1,0 +1,7 @@
+desktop OK
+tablet OK
+mobile OK
+Missing audit + high OK
+REST 401 + 200 + bot OK
+MCP stdio OK
+Changed PNG + missing trace OK

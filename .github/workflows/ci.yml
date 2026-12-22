@@ -1,0 +1,63 @@
+name: BeeSky CI
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: beesky-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Unit tests and simulated security decisions
+        run: |
+          python -m unittest discover -s tests -v
+          python security_demo.py
+      - name: Install Python dependencies
+        timeout-minutes: 4
+        run: |
+          python -m pip install --disable-pip-version-check --retries 2 --timeout 25 -r requirements.txt
+          python -m pip check
+      - name: Select Chrome or install Playwright Chromium
+        timeout-minutes: 3
+        run: |
+          if chrome="$(command -v google-chrome)" && "$chrome" --version; then
+            echo "BEESKY_CHROME=$chrome" >> "$GITHUB_ENV"
+          else
+            python -m playwright install chromium --only-shell
+          fi
+      - name: Browser, CLI, REST, bot and MCP integration
+        run: python tests/integration.py
+      - name: Check Python boundaries
+        run: |
+          python - <<'PY'
+          from automation import architecture
+          from core import read, git
+          issues = architecture(read("examples/core-policy.json"), git("ls-files").splitlines())
+          if issues:
+              raise SystemExit(issues)
+          PY
+      - name: Reproduce mobile clipping, then verify the fix
+        run: python tests/ui_lab.py "$RUNNER_TEMP/lab"
+      - name: Exercise synthetic request and fail closed on missing evidence
+        run: python tests/pilot.py
+      - name: Retain synthetic UI comparison only
+        uses: actions/upload-artifact@v4
+        with:
+          name: beesky-ui-comparison
+          path: ${{ runner.temp }}/lab/BeeSky-UI-QA.html
+          if-no-files-found: error
+          retention-days: 7

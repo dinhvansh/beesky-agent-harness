@@ -1,0 +1,29 @@
+{
+  "id": "EO-01",
+  "head": "demo123",
+  "checks": {
+    "Hủy thành công và tải lại": {
+      "pass": true,
+      "evidence": "Mô phỏng #1"
+    },
+    "Giữ nguyên khi API lỗi": {
+      "pass": true,
+      "evidence": "Mô phỏng #2"
+    },
+    "Thao tác ở 390px": {
+      "pass": true,
+      "evidence": "Mô phỏng #3"
+    },
+    "CI": {
+      "pass": true,
+      "evidence": "Mô phỏng #4"
+    }
+  },
+  "review": {
+    "by": "qa-02",
+    "approved": true,
+    "evidence": "Mô phỏng #5",
+    "visual": "",
+    "exploratory": ""
+  }
+}
