@@ -88,9 +88,13 @@ class Workflow(unittest.TestCase):
         self.assertNotIn('redact-me',(self.state/'security/secrets.txt').read_text())
         self.assertFalse(read(self.state/'security/audit.json')['approved'])
         self.assertEqual(harness.check()['status'],'FAILED')
+        path=self.state/'security/audit.json'
+        write(path,dict(read(path),approved=True,reviewer='qa'))
         (src/'gitleaks.json').write_text('[]')
         with self.assertRaises(ValueError):
             import_reports(self.state,self.head)
+        self.assertFalse(read(path)['approved'])
+        self.assertEqual(harness.check()['status'],'BLOCKED')
 
     def test_ui_gate(self):
         write(self.state/'task.json',{**self.task,'ui':True,'fixture':'preview.html'})

@@ -26,11 +26,19 @@ jobs:
         run: |
           python -m unittest discover -s tests -v
           python security_demo.py
-      - name: Install runtime
+      - name: Install Python dependencies
+        timeout-minutes: 4
         run: |
-          python -m pip install -r requirements.txt
+          python -m pip install --disable-pip-version-check --retries 2 --timeout 25 -r requirements.txt
           python -m pip check
-          python -m playwright install --with-deps chromium --only-shell
+      - name: Select Chrome or install Playwright Chromium
+        timeout-minutes: 3
+        run: |
+          if chrome="$(command -v google-chrome)" && "$chrome" --version; then
+            echo "BEESKY_CHROME=$chrome" >> "$GITHUB_ENV"
+          else
+            python -m playwright install chromium --only-shell
+          fi
       - name: Browser, CLI, REST, bot and MCP integration
         run: python tests/integration.py
       - name: Check Python boundaries

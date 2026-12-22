@@ -6,7 +6,7 @@
 
 [Chạy quy trình 0.4](docs/OPERATOR.md) · [Nguồn skill và giấy phép](docs/SOURCES.md)
 
-**Chạy thử kiểm tra hồ sơ** bằng `python security_demo.py`. Xem SECURITY-GATE.md để chuẩn bị bảy báo cáo bắt buộc cho mọi task, kể cả việc không có UI. Các kết quả chạy thử mới nằm trong evidence/*-03.txt. Ảnh và trang demo UI được giữ từ v0.2.
+**Chạy thử kiểm tra hồ sơ** bằng `python security_demo.py`. Xem SECURITY-GATE.md để chuẩn bị bảy báo cáo bắt buộc cho mọi task, kể cả việc không có UI. Các tệp evidence/*-03.txt ghi kết quả lịch sử của bản 0.3. Xem Actions trên commit đang xét để biết kết quả hiện tại. Ảnh và trang demo UI được giữ từ v0.2.
 
 Mở preview.html để thử bảng điều kiện minh họa. Để thấy trình duyệt thật hoạt động, dùng demo bên dưới. Mỗi tiến trình kiểm tra một repo và một công việc. Máy chạy kiểm thử tạo bằng chứng. CLI, MCP và REST đọc cùng một kết quả. Bot chỉ được đọc.
 

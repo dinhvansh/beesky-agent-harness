@@ -9,6 +9,12 @@ def import_reports(state,head):
     path=folder/'audit.json'
     audit=read(path)
     require(audit['head']==head and audit['id']==task['id'],'wrong audit')
+    # An interrupted refresh must never leave a previous approval effective.
+    audit['approved']=False
+    audit['reviewer']=''
+    for key in ('sast','dependencies','secrets'):
+        audit['checks'][key]['completed']=False
+    write(path,audit)
     inputs=state/'incoming'
     source=read(inputs/'source.json')
     require(source['head']==head and source['id']==task['id'] and valid(source['run']),'source')
@@ -33,9 +39,6 @@ def import_reports(state,head):
             levels=['critical']*len(data)
         require(all(l in ('high','medium','low','critical') for l in levels),'severity')
         items[key]=(tool,levels)
-    audit['approved']=False
-    audit['reviewer']=''
-    write(path,audit)
     for key,(tool,levels) in items.items():
         findings=[{'id':f'{tool}-{i+1}','severity':level} for i,level in enumerate(levels)]
         summary=json.dumps({'tool':tool,'head':head,'run':source['run'],'open':findings},sort_keys=True).encode()

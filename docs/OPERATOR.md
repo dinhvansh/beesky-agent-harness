@@ -41,7 +41,7 @@ Trong github.json đặt repository, pr, base, workflow và reviewers được c
 
 Trong BEESKY_STATE/incoming chuẩn bị bandit.json, pip-audit.json và gitleaks.json xuất từ CI tin cậy, cùng source.json theo templates/source.json. Tên công cụ là khóa. Dùng SHA-256 của byte gốc từng tệp, đánh dấu completed chỉ khi công cụ chạy đủ phạm vi. Điền id và head tương ứng trong security/audit.json trước khi import. Bảo vệ tệp gốc vì có thể có dữ liệu nhạy cảm.
 
-Bandit phải có metrics, results và errors rỗng. pip-audit cần dependencies có vulns cho từng mục. Gitleaks cần danh sách JSON. Vì hai định dạng sau không luôn có mức độ, mặc định đưa phát hiện dependency vào High và secret vào Critical để người phụ trách phân loại. Chạy lại đánh giá sau import và hoàn tất bốn mục thủ công. Công cụ chưa tự chạy scanner, tải artifact hay xác thực chữ ký báo cáo. Không coi hồ sơ do chính tác giả thay đổi là phê duyệt.
+Bandit phải có metrics, results và errors rỗng. pip-audit cần dependencies có vulns cho từng mục. Gitleaks cần danh sách JSON. Vì hai định dạng sau không luôn có mức độ, mặc định đưa phát hiện dependency vào High và secret vào Critical để người phụ trách phân loại. Một lần nhập mới vô hiệu hóa phê duyệt trước khi đọc báo cáo. Nếu nhập gián đoạn, cần nhập lại đầy đủ. Chạy lại đánh giá sau import và hoàn tất bốn mục thủ công. Công cụ chưa tự chạy scanner, tải artifact hay xác thực chữ ký báo cáo. Không coi hồ sơ do chính tác giả thay đổi là phê duyệt.
 
 ## Giới hạn
 
