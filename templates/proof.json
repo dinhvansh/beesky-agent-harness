@@ -1,0 +1,17 @@
+{
+  "id": "",
+  "head": "",
+  "checks": {
+    "CI": {
+      "pass": false,
+      "evidence": ""
+    }
+  },
+  "review": {
+    "by": "",
+    "approved": false,
+    "evidence": "",
+    "visual": "",
+    "exploratory": ""
+  }
+}

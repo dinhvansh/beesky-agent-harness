@@ -1,0 +1,12 @@
+# Quy tắc BeeSky
+
+1. Đọc hướng dẫn của repo đích, trạng thái Git, PR và CI hiện có. Đọc state/handoff.md nếu có. Đối chiếu HEAD trước khi dùng kết quả cũ.
+2. Chọn một việc trong state/task.json. Thống nhất trước phạm vi, vai trò và tiêu chí. Không tự mở rộng phạm vi, thay tiêu chí hoặc tự duyệt để vượt kiểm tra.
+3. Xem agents/roles.md và workflows/review.md. Chạy kiểm thử theo tài liệu ứng dụng. Nếu không chạy được, ghi rõ phần còn thiếu.
+4. Dùng dữ liệu giả. Không ghi ERP, không đưa khóa hay dữ liệu riêng vào log. Không tự merge, deploy hoặc bật lịch chạy.
+5. Lưu bàn giao theo templates/handoff.md. Khi tiếp tục phiên, kiểm tra bằng chứng trên commit hiện tại.
+
+## Bổ sung 0.2
+
+Ưu tiên đường dẫn BEESKY_STATE trong README khi cài ngoài repo. Với task UI bắt buộc chạy capture, xem ảnh và trace, ghi rõ các ca khám phá. Thiếu trình duyệt hoặc thiếu bằng chứng thì báo BLOCKED. Không dùng API test để thay kết quả UI. Bot chỉ được gọi check. Không gửi trace, token hoặc nội dung riêng cho bot.
+Bản 0.3 yêu cầu hồ sơ theo SECURITY-GATE.md. Không dùng dữ liệu demo làm bằng chứng. Chạy security và check trước khi bàn giao.

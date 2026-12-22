@@ -1,0 +1,5 @@
+{"mcpServers":{"beesky":{
+  "command":"/opt/beesky/.venv/bin/python",
+  "args":["/opt/beesky/adapters/stdio.py"],
+  "env":{"BEESKY_REPO":"/srv/project","BEESKY_STATE":"/srv/qa/EO-01","BEESKY_BASE":"origin/main"}
+}}}

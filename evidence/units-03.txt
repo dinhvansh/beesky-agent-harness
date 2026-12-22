@@ -1,0 +1,29 @@
+test_acl (test_bot.Bot.test_acl) ... ok
+test_args (test_bot.Bot.test_args) ... ok
+test_tool_name (test_bot.Bot.test_tool_name) ... ok
+test_ci (test_harness.Tests.test_ci) ... ok
+test_git (test_harness.Tests.test_git) ... ok
+test_missing (test_harness.Tests.test_missing) ... ok
+test_no_evidence (test_harness.Tests.test_no_evidence) ... ok
+test_ok (test_harness.Tests.test_ok) ... ok
+test_review (test_harness.Tests.test_review) ... ok
+test_scope (test_harness.Tests.test_scope) ... ok
+test_stale (test_harness.Tests.test_stale) ... ok
+test_bad_json (test_security.Security.test_bad_json) ... ok
+test_count (test_security.Security.test_count) ... ok
+test_good (test_security.Security.test_good) ... ok
+test_hash (test_security.Security.test_hash) ... ok
+test_head (test_security.Security.test_head) ... ok
+test_id (test_security.Security.test_id) ... ok
+test_incomplete (test_security.Security.test_incomplete) ... ok
+test_low (test_security.Security.test_low) ... ok
+test_medium (test_security.Security.test_medium) ... ok
+test_missing (test_security.Security.test_missing) ... ok
+test_self (test_security.Security.test_self) ... ok
+test_severe (test_security.Security.test_severe) ... ok
+test_unknown (test_security.Security.test_unknown) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.243s
+
+OK
