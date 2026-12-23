@@ -7,7 +7,7 @@ import re
 from core import read,git,valid,require
 
 ROOT=Path(__file__).resolve().parent
-SKILLS=('context','tdd','debug','ui','architecture','security','review','verify')
+from skill_catalog import BUILTINS as SKILLS, route
 
 def skill(name):
     require(name in SKILLS,'unknown skill')
@@ -24,19 +24,16 @@ def context(state):
     head=git('rev-parse','HEAD').strip()
     old=read(state/'session.json') if (state/'session.json').exists() else {}
     current=old.get('id')==task['id']
-    route=['context','architecture','tdd']
-    if task['ui']:
-        route.append('ui')
+    selected=route(task)
     if current and old.get('status') in ('FAILED','BLOCKED'):
-        route.insert(1,'debug')
-    route+=['security','review','verify']
+        selected.insert(1,'debug')
     notes={}
     for name in ('project.md','decisions.md','handoff.md'):
         f=state/name
         if f.is_file() and not f.is_symlink():
             notes[name]=f.read_text(encoding='utf8')[:3000]
     return dict(head=head,task=task,notes=notes,previous=old if current else None,
-                stale=bool(old) and (not current or old.get('head')!=head),skills=route)
+                stale=bool(old) and (not current or old.get('head')!=head),skills=selected)
 
 def checkpoint(state,result):
     ctx=context(state)

@@ -138,6 +138,29 @@ class Installed(unittest.TestCase):
         self.assertEqual(json.loads(proof.read_text())['head'],self.git('rev-parse','HEAD'))
         self.assertTrue(any(json.loads(p.read_text())['review']['approved'] for p in state.glob('previous-*/proof.json')))
 
+    def test_pack_and_plan(self):
+        from zipfile import ZipFile
+        self.cli('init')
+        self.commit()
+        archive=self.root.parent/'pack.zip'
+        with ZipFile(archive,'w') as z:
+            z.writestr('activity/SKILL.md','---\nname: activity\ndescription: Test\n---\nSample')
+        self.cli('pack',str(archive))
+        self.assertIn('Sample',self.cli('skills','--name','local-activity'))
+        self.cli('start','WORK','--goal','approval workflow','--allow','src/','--criterion','Submit','--require-plan')
+        self.assertIn('local-activity',json.loads(self.cli('context'))['skills'])
+        plan=json.loads(self.cli('plan'))
+        self.assertEqual(plan['cases'],2)
+        self.assertEqual(plan['status'],'DRAFT')
+        file=Path(plan['file'])
+        data=json.loads(file.read_text())
+        data['confirmed']=['example']
+        for case in data['cases']:
+            case.update(actor='tester',given='before',when='click',then='after')
+        file.write_text(json.dumps(data))
+        self.assertEqual(json.loads(self.cli('plan'))['status'],'SPEC_READY')
+        self.assertFalse(self.git('status','--porcelain'))
+
     def test_live_mcp(self):
         self.cli('init')
         self.commit()
@@ -152,6 +175,8 @@ class Installed(unittest.TestCase):
                         return json.loads((await client.call_tool('beesky_check',{})).content[0].text)
                     self.assertEqual((await status())['status'],'BLOCKED')
                     self.start()
+                    names=(await client.call_tool('beesky_route',{})).content
+                    self.assertIn('scenarios',str(names))
                     (self.root/'frontend/one.js').write_text('1')
                     self.commit()
                     self.assertEqual((await status())['task'],'UI-1')

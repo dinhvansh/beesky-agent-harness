@@ -1,4 +1,4 @@
-"""BeeSky 0.4. Run in a configured Git workspace; no remote command input."""
+"""BeeSky 0.6. Run in a configured Git workspace; no remote command input."""
 import json
 import os
 import sys
@@ -6,6 +6,7 @@ import hashlib
 import subprocess
 from pathlib import Path
 from automation import SKILLS,skill,context,checkpoint,architecture,write
+from planning import plan_errors
 from security_gate import evaluate_security
 from core import git,evaluate, inspect_repo, read, require, valid
 
@@ -97,6 +98,7 @@ def check(security_only=False):
         require(type(task['ui']) is bool, 'ui')
         require('CI' not in task['criteria'], 'CI')
         errors = evaluate(task, proof, head, paths)+security["issues"]
+        errors.extend(plan_errors(STATE,task))
         origin=None
         if task.get('github',False) is not False or (STATE/'github.json').exists():
             from provenance import verify
