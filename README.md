@@ -1,6 +1,26 @@
-# BeeSky Harness 0.4 · Kiểm tra trước khi bàn giao
+# BeeSky Harness 0.5 · Kiểm tra trước khi bàn giao
 
 [Roadmap](ROADMAP.md) · [Hướng dẫn bàn giao](docs/HANDOFF.md) · [Security Gate](SECURITY-GATE.md) · [CI](../../actions)
+
+## Dùng với Codex
+
+Cài một lần trên máy có Git và Python 3.11+ trong môi trường Python riêng. Từ thư mục gốc bản clone BeeSky, chạy các lệnh sau.
+
+    python -m pip install .
+    python -m playwright install chromium
+    beesky --version
+
+Chuyển sang repo ứng dụng. Kiểm tra trước và sau khi khởi tạo.
+
+    beesky init --dry-run
+    beesky init
+    beesky doctor
+
+Xem diff và các tệp mới, commit riêng phần thiết lập. Mở phiên Codex mới ở repo đã tin cậy với lệnh beesky có trong PATH. Giao việc bằng ngôn ngữ tự nhiên. Hướng dẫn trong AGENTS.md giúp agent xác định việc, đọc skill và lập báo cáo. Kiểm thử nghiệp vụ, phê duyệt và quyền GitHub vẫn cần được thiết lập đúng cho từng dự án.
+
+[Xem hướng dẫn 0.5 cho Windows, Linux và macOS](docs/START.md)
+
+## Chạy từ mã nguồn
 
 **Bắt đầu với lỗi mobile**. Sau khi cài môi trường bên dưới, chạy `python harness.py lab`. Mở đường dẫn HTML được in ở cuối để đối chiếu ảnh trước và sau. Kết quả dùng biểu mẫu công tác giả lập. Thư mục mặc định là beesky/state tính từ thư mục làm việc. Nên đặt BEESKY_STATE trỏ ra ngoài repo.
 

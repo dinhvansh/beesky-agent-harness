@@ -82,10 +82,13 @@ def exploration_errors(task,head):
     return errors
 
 def check(security_only=False):
+    binding={}
+    errors=[]
     try:
         task = read(STATE/'task.json')
         head, paths = snapshot()
         require(valid(task['id']) and valid(task['author']), 'task')
+        binding=dict(task=task['id'],head=head,human_review_required=True)
         security=evaluate_security(STATE,task,head)
         if security_only:
             require(snapshot()==(head,paths),'Git changed')
@@ -116,7 +119,9 @@ def check(security_only=False):
         name = Path(e.filename).name if isinstance(e,OSError) and e.filename else type(e).__name__
         if isinstance(e,KeyError):
             name = str(e)
-        return {'status':'BLOCKED','issues':['Kiểm tra Git, cấu hình và bằng chứng · '+name]}
+        if name=='run.json':
+            name='Thiếu ảnh và bản ghi UI. Chạy capture với kịch bản đã duyệt.'
+        return {**binding,'status':'BLOCKED','issues':errors+['Kiểm tra Git, cấu hình và bằng chứng · '+name]}
 
 def main():
     import argparse

@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "beesky-agent-harness"
+version = "0.5.0"
+requires-python = ">=3.11"
+description = "BeeSky project onboarding, local QA and evidence gates"
+dynamic = ["dependencies"]
+
+[project.scripts]
+beesky = "beesky_runtime.project_cli:main"
+
+[tool.setuptools]
+packages = ["beesky_runtime"]
+package-dir = {beesky_runtime = "."}
+include-package-data = false
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
+
+[tool.setuptools.package-data]
+beesky_runtime = ["templates/*", "skills/*/SKILL.md", "examples/*", "tests/ui_lab.py", "preview.html", "docs/*.md", "licenses/*.txt", "SECURITY-GATE.md"]

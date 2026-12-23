@@ -39,6 +39,11 @@ jobs:
           else
             python -m playwright install chromium --only-shell
           fi
+      - name: Install BeeSky and test project onboarding
+        run: |
+          python -m pip install --no-deps .
+          beesky --version
+          python tests/onboarding.py -v
       - name: Browser, CLI, REST, bot and MCP integration
         run: python tests/integration.py
       - name: Check Python boundaries
