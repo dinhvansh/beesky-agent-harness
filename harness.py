@@ -6,9 +6,9 @@ import hashlib
 import subprocess
 from pathlib import Path
 from automation import SKILLS,skill,context,checkpoint,architecture,write
-from secret_guard import scan
 from security_gate import evaluate_security
 from core import git,evaluate, inspect_repo, read, require, valid
+from secret_guard import scan
 
 SIZES = {'desktop':(1440,900), 'tablet':(768,1024), 'mobile':(390,844)}
 STATE = Path(os.getenv('BEESKY_STATE','beesky/state')).resolve()

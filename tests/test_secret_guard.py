@@ -88,3 +88,12 @@ class Guard(unittest.TestCase):
         guard.git('rm','-q','sample.txt')
         guard.git('commit','-qm','remove')
         self.assertEqual(guard.scan('history'),['gitleaks'])
+
+    def test_tool_reports_error_with_success_exit(self):
+        original=subprocess.run
+        def run(cmd,**kwargs):
+            if cmd[0]=='gitleaks':
+                return subprocess.CompletedProcess(cmd,0,stderr=b'scan failed')
+            return original(cmd,**kwargs)
+        with patch.object(subprocess,'run',run):
+            self.assertEqual(guard.scan('history'),['scan-incomplete'])
