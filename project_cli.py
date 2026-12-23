@@ -29,6 +29,7 @@ or disable UI checks to get a passing result.
 Reproduce the failure, run the project tests, and exercise the real affected
 UI on a test environment. Inspect screenshots and record failed and skipped
 checks. Run beesky checkpoint after each fix. Respect stop=true.
+Run beesky secrets staged before committing. Scan history before publishing.
 After committing changes run beesky prepare before collecting fresh evidence.
 Run beesky report and tell the user the status, evidence path and unmet
 criteria. Missing evidence is BLOCKED. Do not auto-merge or deploy.
@@ -330,6 +331,8 @@ def main():
     parser=argparse.ArgumentParser(prog='beesky')
     parser.add_argument('--version',action='version',version='BeeSky 0.5.0')
     commands=parser.add_subparsers(dest='mode',required=True)
+    commands.add_parser('secrets',help='Inspect Git or install local hooks').add_argument(
+        'scope',choices=['staged','history','push','install'])
     init=commands.add_parser('init',help='Add project instructions and optional MCP')
     init.add_argument('--base')
     init.add_argument('--claude',action='store_true')
@@ -356,6 +359,9 @@ def main():
         if mode=='lab':
             return invoke(mode,state=storage()/'demo').returncode
         os.chdir(git('rev-parse','--show-toplevel'))
+        if mode=='secrets':
+            from beesky_runtime import secret_guard
+            return secret_guard.main([args.scope])
         rc=0
         if mode=='init':
             result=initialize(args)

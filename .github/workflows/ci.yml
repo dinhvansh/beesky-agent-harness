@@ -18,6 +18,19 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 0
+      - name: Install verified Gitleaks and scan reachable history
+        shell: bash
+        run: |
+          set -euo pipefail
+          tools="$(mktemp -d)"
+          cd "$tools"
+          curl -fsSL --retry 3 https://github.com/gitleaks/gitleaks/releases/download/v8.28.0/gitleaks_8.28.0_linux_x64.tar.gz -o gl.tgz
+          echo 'a65b5253807a68ac0cafa4414031fd740aeb55f54fb7e55f386acb52e6a840eb  gl.tgz' | sha256sum -c -
+          tar -xzf gl.tgz gitleaks
+          echo "$tools" >> "$GITHUB_PATH"
+          cd "$GITHUB_WORKSPACE"
+          PATH="$tools:$PATH" python3 -I secret_guard.py history
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

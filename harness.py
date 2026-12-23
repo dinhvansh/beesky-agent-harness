@@ -6,6 +6,7 @@ import hashlib
 import subprocess
 from pathlib import Path
 from automation import SKILLS,skill,context,checkpoint,architecture,write
+from secret_guard import scan
 from security_gate import evaluate_security
 from core import git,evaluate, inspect_repo, read, require, valid
 
@@ -90,6 +91,12 @@ def check(security_only=False):
         require(valid(task['id']) and valid(task['author']), 'task')
         binding=dict(task=task['id'],head=head,human_review_required=True)
         security=evaluate_security(STATE,task,head)
+        base=git('rev-parse','--verify','--end-of-options',
+                 os.getenv('BEESKY_BASE','origin/main')+'^{commit}').strip()
+        findings=scan('range',[base+'..'+head])
+        if findings:
+            security['status']='BLOCKED'
+            security['issues'].extend(findings)
         if security_only:
             require(snapshot()==(head,paths),'Git changed')
             return dict(security, task=task['id'],head=head,human_review_required=True)

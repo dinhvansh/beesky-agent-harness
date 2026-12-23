@@ -42,3 +42,8 @@ Nếu có cả mục chặn và mục lỗi thì BLOCKED được ưu tiên. Tro
 ## Giới hạn
 
 Bản 0.4 đọc được ba định dạng qua import-reports, xem docs/OPERATOR.md. Lệnh security chỉ xét hồ sơ. Lệnh check có thể đối chiếu GitHub nếu được cấu hình. Công cụ không xác thực chữ ký của scanner, danh tính người phê duyệt ngoại lệ hoặc nguồn artifact một cách độc lập. Nếu cùng một bên có thể sửa cả báo cáo và manifest thì mã băm không bảo đảm nguồn gốc. Đối chiếu với nguồn CI độc lập. Các tệp trong evidence là dữ liệu kiểm thử bộ khung, không phải kết quả audit của một ứng dụng.
+
+## Phòng ngừa trước khi đẩy code
+
+Xem [cách cài hook, quét lịch sử và xử lý sự cố](docs/SECRET-GUARD.md).
+Cần Gitleaks CLI 8.28.0 trong PATH để chạy security, check và bộ test.
