@@ -18,3 +18,7 @@ Chạy context ở repo đích để nhận danh sách skill theo việc. Dùng 
 ## Kiểm tra bản cài 0.5
 
 Khi sửa bộ cài, chạy python -m pip install . trong môi trường riêng rồi chạy python tests/onboarding.py -v từ gốc. Kiểm tra cả repo có hướng dẫn sẵn, trường hợp xung đột và MCP khi chuyển task. Không khởi tạo trên repo người dùng để thử.
+
+## Skill và kế hoạch 0.6
+
+Đọc docs/SKILLS.md. Không đưa gói riêng, đường dẫn cá nhân, quy tắc nội bộ hoặc dữ liệu dự án khác vào Git. Chỉ dùng fixture giả cho CI. Kế hoạch không thay bằng chứng kiểm thử. Phải thử cả trường hợp thiếu ca hoặc còn câu hỏi khi thay đổi điều kiện nghiệm thu.

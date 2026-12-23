@@ -1,6 +1,10 @@
-# BeeSky Harness 0.5 · Kiểm tra trước khi bàn giao
+# BeeSky Harness 0.6 · Kiểm tra trước khi bàn giao
 
 [Roadmap](ROADMAP.md) · [Hướng dẫn bàn giao](docs/HANDOFF.md) · [Security Gate](SECURITY-GATE.md) · [CI](../../actions)
+
+## Skill và phân tích nghiệp vụ
+
+Bản 0.6 có 14 skill dùng chung. Chạy `beesky skills` để liệt kê, `beesky pack /path/to/skills.zip` để nhập gói riêng ngoài Git và `beesky context` để chọn theo task. Với nghiệp vụ cần xác nhận, thêm `--require-plan` khi tạo task rồi chạy `beesky plan`. [Cách nhập, chọn và kiểm tra độ phủ](docs/SKILLS.md).
 
 ## Dùng với Codex
 

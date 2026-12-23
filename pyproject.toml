@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "beesky-agent-harness"
-version = "0.5.0"
+version = "0.6.0"
 requires-python = ">=3.11"
 description = "BeeSky project onboarding, local QA and evidence gates"
 dynamic = ["dependencies"]

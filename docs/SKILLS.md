@@ -1,0 +1,57 @@
+# BeeSky 0.6 · Chọn skill theo công việc
+
+## Dùng ngay
+
+Mở repo đã chạy beesky init, trên nhánh tính năng của anh. Mỗi task có một mã riêng.
+
+    beesky skills
+    beesky start REQ-06 --goal "Duyệt phiếu mượn thiết bị qua API" --allow src/ --criterion "Người lập không tự duyệt" --criterion "Bấm lại không tạo lượt duyệt trùng" --require-plan
+    beesky context
+    beesky plan
+
+Trong phiên agent, có thể giao việc như sau.
+
+> Chạy beesky context. Đọc phần làm rõ nghiệp vụ và quyền trước. Dùng beesky plan, điền quy tắc có nguồn và ca thành công, ngoại lệ cho từng tiêu chí. Hỏi tôi những điểm chưa rõ có thể đổi kết quả nghiệp vụ. Chỉ đọc hướng dẫn sơ đồ phù hợp. Không coi kế hoạch là kết quả kiểm thử.
+
+## 14 hướng dẫn có sẵn
+
+| Dùng khi | Tên |
+|---|---|
+| Tiếp quản công việc, nạp quyết định | context |
+| Xác định nguồn quy tắc, giả định, điểm cần hỏi | business |
+| Thiết kế chuyển trạng thái và bàn giao | process |
+| Xác định thực thể, khóa, tác động dữ liệu | data |
+| Ma trận quyền, kiêm nhiệm, sở hữu | access |
+| Rà soát thiết kế trước khi viết UI | ux |
+| Thiết kế trường hợp kiểm thử | scenarios |
+| Ranh giới module | architecture |
+| Ca đỏ, sửa, kiểm tra lại | tdd |
+| Tìm nguyên nhân | debug |
+| Chạy trình duyệt và kiểm tra ảnh | ui |
+| Rà soát bằng chứng bảo mật | security |
+| Phản biện thay đổi | review |
+| Đối chiếu trước khi bàn giao | verify |
+
+Chạy beesky skills --name business để xem chi tiết. Lệnh context gợi ý thứ tự theo mục tiêu, tiêu chí, cờ UI và lỗi trước. Danh sách chỉ là tên. Chọn một hướng dẫn mỗi lần. Ví dụ không tự áp dụng Ant Design cho ứng dụng dùng thư viện khác.
+
+## Nhập gói riêng
+
+    beesky pack "/path/to/your-skills.zip"
+    beesky skills
+    beesky context
+    beesky skills --name local-erd
+    beesky skills --name local-ant-design-enterprise-ui-ux --ref references/UI_UX_DESIGN_RULES.md
+
+ZIP cần có từng thư mục tên-skill/SKILL.md ở cấp đầu, frontmatter có name trùng thư mục và description. Chỉ nhận tên chữ thường ASCII, số và gạch ngang. Giới hạn 4 MiB, tối đa 512 mục và 512 KiB mỗi mục. Đặt ZIP nguồn ngoài repo. Bản lưu theo clone nằm trong BEESKY_HOME, mặc định dưới ~/.beesky. Đây là dữ liệu riêng của máy, không tự đồng bộ giữa các máy. Tệp SHA-256 phát hiện thay đổi ngoài ý muốn, không chứng thực nhà phát hành. Chỉ nhập gói tin cậy. Lệnh --replace thay gói hiện có sau khi kiểm tra.
+
+Lệnh pack không giải nén hoặc chạy code. Chỉ đọc SKILL.md và tham khảo văn bản cho phép ở references. Tệp renderer, hình và mã đi kèm được giữ nguyên trong ZIP. Cài renderer, môi trường Java, D2 hoặc Node nếu anh chủ động chọn sử dụng chúng. Không gọi công cụ kết xuất online với thông tin riêng. Một số hướng dẫn gốc dùng lệnh đặc thù của agent khác. Điều chỉnh theo quyền và công cụ đang có.
+
+Chỉ client MCP chạy qua beesky mcp có beesky_route và bộ riêng. beesky_route trả danh sách tên. beesky_skill lấy nội dung theo name và ref tùy chọn. Khi agent gọi đọc nội dung, dữ liệu có thể được gửi tới mô hình của client đó. Không chia sẻ MCP với client không tin cậy. Bộ riêng không được đưa vào repo, workflow hoặc API bot. Để gỡ gói, xóa riêng private.zip và private.sha256 trong thư mục clone tương ứng bên ngoài Git.
+
+## Từ kế hoạch tới kiểm thử
+
+1. Dùng --require-plan khi start để biến hồ sơ phân tích thành điều kiện bàn giao. Task cũ không bị bắt buộc thay đổi.
+2. beesky plan khởi tạo plan.json ngoài repo và sinh bản đọc plan.md. Chỉ sửa JSON. Chạy lại để cập nhật Markdown. Mỗi tiêu chí có đúng hai dòng cơ sở. Thử thêm ca trong test thật khi cần.
+3. Ghi điều đã xác nhận và nguồn vào confirmed. Ghi giả định vào assumptions. Giữ câu hỏi ảnh hưởng tới nghiệp vụ ở questions tới khi có quyết định. Hoàn thiện actor, given, when, then cho từng dòng. Không xóa câu hỏi để lách điều kiện.
+4. DRAFT còn thiếu thông tin. SPEC_READY chỉ cho biết cấu trúc và độ phủ cơ bản đã đủ. Nếu task yêu cầu plan, thiếu tệp sẽ BLOCKED, thiếu trường hoặc còn câu hỏi sẽ ngăn REVIEW_READY. Không tự xác minh sự đúng đắn của câu trả lời hay nội dung nguồn.
+5. Chạy test thật theo docs/OPERATOR.md. Chỉ ra khác biệt giữa kịch bản đã thiết kế và kịch bản thực sự đã chạy. Chuẩn bị bằng chứng đúng HEAD. Không đưa dữ liệu riêng lên GitHub public.
