@@ -9,3 +9,6 @@ test-results/
 build/
 dist/
 *.egg-info/
+pw-output*.json
+blob-report/
+trace.zip
