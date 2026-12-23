@@ -6,3 +6,6 @@ __pycache__/
 *.trace.zip
 playwright-report/
 test-results/
+build/
+dist/
+*.egg-info/
