@@ -63,6 +63,34 @@ class Installed(unittest.TestCase):
         self.assertFalse(json.loads(self.cli('init','--claude'))['files'])
         self.assertEqual(json.loads(self.cli('doctor'))['status'],'CONFIGURED')
 
+    def test_persistence_upgrade(self):
+        path=self.root/'AGENTS.md'
+        old=b"custom\r\n<!-- beesky:begin -->\r\nlocal policy\r\n<!-- beesky:end -->\r\ntail"
+        path.write_bytes(old)
+        self.cli('init','--dry-run','--claude')
+        self.assertEqual(path.read_bytes(),old)
+        self.cli('init','--claude')
+        upgraded=path.read_bytes()
+        self.assertTrue(upgraded.startswith(old.split(b'<!-- beesky:end')[0]))
+        self.assertTrue(upgraded.endswith(b'<!-- beesky:end -->\r\ntail'))
+        self.assertNotIn(b'\n',upgraded.replace(b'\r\n',b''))
+        for file in [path,self.root/'CLAUDE.md']:
+            text=file.read_text()
+            self.assertEqual(text.count('## Durable business data'),1)
+            for term in ['durable database','JSON files','automated backups',
+                         'restore proof blocks release','recreate the app']:
+                self.assertIn(term,text)
+        self.assertFalse(json.loads(self.cli('init','--claude'))['files'])
+        self.commit()
+        self.git('switch','-c','task/persist')
+        self.start()
+        rule=json.loads(self.cli('context'))['persistence_rule']
+        self.assertIn(rule,path.read_text())
+        edited=path.read_text().replace('automated backups','custom backups')
+        path.write_text(edited)
+        self.cli('init',code=2)
+        self.assertEqual(path.read_text(),edited)
+
     def test_mcp_conflict(self):
         file=self.root/'.codex/config.toml'
         file.write_text('[mcp_servers.beesky]\ncommand="keep"')

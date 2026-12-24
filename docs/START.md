@@ -30,7 +30,7 @@ Lệnh cài lấy main tại thời điểm chạy. Để tái lập, thay main 
     git status --short
 
 - .beesky/project.json lưu base và các dấu hiệu công nghệ nhận diện được ở gốc, frontend, backend. Dùng --base origin/develop lúc init nếu cần. Với repo mới hãy tạo commit đầu tiên trước khi kiểm thử.
-- AGENTS.md được nối thêm một khối có đánh dấu. Dùng --claude để bổ sung CLAUDE.md. Có thể chạy lại mà không nhân đôi. Không sửa các khối cũ đã được đánh dấu. Chỉ dùng --no-mcp nếu muốn bỏ qua cấu hình MCP khi khởi tạo.
+- AGENTS.md được nối thêm một khối có đánh dấu. Dùng --claude để bổ sung CLAUDE.md. Có thể chạy lại mà không nhân đôi. Khi nâng cấp BeeSky, chạy lại `beesky init --dry-run` rồi `beesky init` (thêm `--claude` nếu dùng CLAUDE.md). Bộ cài bổ sung quy tắc lưu dữ liệu vào khối cũ, giữ nguyên nội dung trước đó và dừng nếu mục này đã được tùy chỉnh. Kiểm tra diff rồi mở lại phiên agent. `beesky context` cũng trả về `persistence_rule` cho task cũ. Đây là hướng dẫn bắt buộc khi review. Lệnh check không tự kết nối hay xác minh DB đích. Chỉ dùng --no-mcp nếu muốn bỏ qua cấu hình MCP khi khởi tạo.
 - .codex/config.toml đăng ký máy chủ stdio tên beesky trong repo. Nếu xung đột, init dừng trước khi ghi. Xem thiết lập trong [tài liệu Codex MCP](https://developers.openai.com/codex/mcp/). Chỉ tin cậy repo anh đã kiểm tra. Không tự chỉnh cấu hình tài khoản.
 - Xem lại cả tệp chưa được Git theo dõi. Commit riêng các tệp thiết lập đã duyệt trước khi mở nhánh tính năng. Nếu repo bỏ qua .codex, từng máy cần chạy init. Mở phiên Codex mới và kiểm tra bằng codex mcp get beesky. Doctor kiểm tra cấu hình cục bộ, không khẳng định client đang kết nối.
 

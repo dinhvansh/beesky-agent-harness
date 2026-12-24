@@ -41,7 +41,7 @@ Run beesky secrets staged before committing. Scan history before publishing.
 After committing changes run beesky prepare before collecting fresh evidence.
 Run beesky report and tell the user the status, evidence path and unmet
 criteria. Missing evidence is BLOCKED. Do not auto-merge or deploy.
-<!-- beesky:end -->"""
+""" + "\n" + planning.PERSISTENCE_RULE + "\n" + END
 TOML = '[mcp_servers.beesky]\ncommand = "beesky"\nargs = ["mcp"]'
 ID = re.compile(r'[A-Za-z0-9][A-Za-z0-9_-]{0,79}')
 GATES = ('check','security','explore','architecture','import-reports','capture',
@@ -123,11 +123,18 @@ def initialize(args):
         clean_path(path)
         previous=path.read_bytes() if path.exists() else b''
         txt=previous.decode('utf-8')
+        nl='\r\n' if b'\r\n' in previous else '\n'
         if MARK in txt or END in txt:
             need(txt.count(MARK)==txt.count(END)==1 and txt.index(MARK)<txt.index(END),
                  f'Incomplete or duplicate markers: {path}')
+            block=txt[txt.index(MARK):txt.index(END)]
+            rule=planning.PERSISTENCE_RULE.replace('\n',nl)
+            if rule not in block:
+                need('## Durable business data' not in block,
+                     f'Customized persistence rule in {path}. Review manually.')
+                pos=txt.index(END)
+                files[path]=(txt[:pos]+nl+rule+nl+txt[pos:]).encode()
             continue
-        nl='\r\n' if b'\r\n' in previous else '\n'
         files[path]=previous+((nl*2 if previous else '')+GUIDE.replace('\n',nl)+nl).encode()
     if cfg['mcp'] and not args.no_mcp:
         clean_path(MCP)
