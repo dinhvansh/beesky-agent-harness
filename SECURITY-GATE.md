@@ -47,3 +47,7 @@ Bản 0.4 đọc được ba định dạng qua import-reports, xem docs/OPERATO
 
 Xem [cách cài hook, quét lịch sử và xử lý sự cố](docs/SECRET-GUARD.md).
 Cần Gitleaks CLI 8.28.0 trong PATH để chạy security, check và bộ test.
+
+## Lưu trữ dữ liệu
+
+Chạy `beesky persistence` sau prepare. Hồ sơ lưu trữ và khôi phục bắt buộc cho cả security và check. Xem [cách chuẩn bị bằng chứng](docs/PERSISTENCE.md).

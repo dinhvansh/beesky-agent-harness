@@ -19,7 +19,7 @@ def run(folder):
     git('add','request.html')
     git('commit','-qm','Synthetic form')
     head=git('rev-parse','HEAD')
-    for p in [state/'proof.json',state/'security/audit.json']:
+    for p in [state/'proof.json',state/'security/audit.json',state/'persistence.json']:
         write(p,dict(read(p),head=head))
     write(state/'task.json',dict(read(state/'task.json'),fixture='request.html',allow=['preview.html','request.html'],architecture=True))
     shutil.copy(ROOT/'examples/core-policy.json',state/'architecture.json')

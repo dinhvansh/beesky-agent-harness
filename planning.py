@@ -2,6 +2,30 @@
 import json
 from pathlib import Path
 
+PERSISTENCE_RULE = """## Durable business data
+Store customer records, drafts, transactions and business state in the project's
+durable database outside the deployable app and disposable container filesystem.
+Never use JSON files, local files, browser storage, memory or mocks as the
+source of truth. JSON payloads, configuration, test fixtures and exports are fine.
+On database failure, fail visibly. Never silently fall back to files, report
+a successful save, reset data or reseed existing records during deployment.
+Every application with persistent data must have automated backups covering
+the database, attachments and required metadata. Use approved infrastructure
+or supply a tested backup job, with a named owner, schedule, retention, loss
+and recovery targets, encrypted independent storage and failure/staleness alerts.
+Before risky changes verify a recovery point. Test restoring to an isolated
+environment, check integrity, file links and readback, and record redacted
+evidence. Missing backup or restore proof blocks release. Never activate
+production schedules, access customer records or restore over live data here.
+Before replacing a legacy store, preserve all versions and verify a restorable
+backup. Reconcile IDs and conflicting edits including writes after deployment.
+No blind overwrite. Require an approved, repeatable migration and rollback plan.
+In isolated tests, write synthetic data through the app, verify committed rows,
+recreate the app with the same database and read back via a fresh session.
+Verify updates, failed writes and migration retries. Block sign-off if the
+database, migration safety or persistence evidence is missing. Never test on
+customer data or perform an unapproved deployment."""
+
 FIELDS=('actor','given','when','then')
 KINDS=('happy','exception')
 

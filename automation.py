@@ -7,6 +7,7 @@ import re
 from core import read,git,valid,require
 
 ROOT=Path(__file__).resolve().parent
+from planning import PERSISTENCE_RULE
 from skill_catalog import BUILTINS as SKILLS, route
 
 def skill(name):
@@ -32,7 +33,7 @@ def context(state):
         f=state/name
         if f.is_file() and not f.is_symlink():
             notes[name]=f.read_text(encoding='utf8')[:3000]
-    return dict(head=head,task=task,notes=notes,previous=old if current else None,
+    return dict(head=head,task=task,persistence_rule=PERSISTENCE_RULE,notes=notes,previous=old if current else None,
                 stale=bool(old) and (not current or old.get('head')!=head),skills=selected)
 
 def checkpoint(state,result):

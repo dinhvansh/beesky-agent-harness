@@ -28,6 +28,9 @@ def setup(repo):
                      'visual':'DEMO','exploratory':'DEMO'}}
     for key,x in [('task',task),('proof',proof)]:
         (state/(key+'.json')).write_text(json.dumps(x),encoding='utf8')
+    policy=dict(schema=1,id='DEMO',head=proof['head'],scope='stateless',migration=False,
+                decisions={},approved=True,reviewer='demo-review',reason='Synthetic static page only')
+    (state/'persistence.json').write_text(json.dumps(policy))
     shutil.copy(ROOT/'examples/scenario.py',state)
     from security_gate import DOMAINS
     from hashlib import sha256

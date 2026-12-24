@@ -22,3 +22,7 @@ Khi sửa bộ cài, chạy python -m pip install . trong môi trường riêng 
 ## Skill và kế hoạch 0.6
 
 Đọc docs/SKILLS.md. Không đưa gói riêng, đường dẫn cá nhân, quy tắc nội bộ hoặc dữ liệu dự án khác vào Git. Chỉ dùng fixture giả cho CI. Kế hoạch không thay bằng chứng kiểm thử. Phải thử cả trường hợp thiếu ca hoặc còn câu hỏi khi thay đổi điều kiện nghiệm thu.
+
+## Dữ liệu nghiệp vụ và khôi phục
+
+Mọi phần mềm lưu dữ liệu nghiệp vụ phải dùng cơ sở dữ liệu bền vững, có backup tự động và kiểm chứng khôi phục. Cấm dùng file JSON làm kho dữ liệu thay thế. Đọc skills/data/SKILL.md trước khi thiết kế luồng ghi, migration hoặc thay đổi triển khai. Thiếu bằng chứng thì báo BLOCKED. Không tự bật lịch hay khôi phục trên production.
