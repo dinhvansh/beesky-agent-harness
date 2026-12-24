@@ -22,3 +22,5 @@ Bàn giao ERD cho người đọc nghiệp vụ hoặc DBML cho người triển
 - Theo dõi kết quả và tuổi bản sao. Cảnh báo khi lỗi, quá hạn hoặc không chạy. Trước thay đổi rủi ro phải có điểm khôi phục phù hợp. Không tự bật lịch hoặc thao tác production.
 - Thử phục hồi định kỳ vào môi trường tách biệt bằng dữ liệu giả. Đối chiếu số lượng, khóa, quan hệ, tệp và luồng đọc qua ứng dụng. Đo thời gian, đối chiếu RPO/RTO. Kiểm tra kịch bản backup thất bại và bản sao hỏng. Không ghi đè DB đang dùng.
 - Ghi bằng chứng đã lọc gồm phiên bản, thời điểm sao lưu và phục hồi, kiểm tra toàn vẹn, kết quả và người xác minh. Thiếu backup tự động hoặc chưa chứng minh được phục hồi thì báo BLOCKED. Không coi việc có volume, replica hoặc file dump là đủ.
+
+Dùng --persistent khi start cho ứng dụng có dữ liệu cần giữ. Sau commit chạy beesky prepare và beesky persistence. Đọc docs/PERSISTENCE.md để đối chiếu phát hiện, báo cáo và mã băm. Không tự duyệt hay chọn stateless để vượt kiểm tra.

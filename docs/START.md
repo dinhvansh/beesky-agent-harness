@@ -65,3 +65,7 @@ Hồ sơ nằm ngoài working tree trong thư mục .beesky của người dùng
 ## Gỡ khỏi dự án
 
 Đóng phiên đang chạy. Xem lại diff, xóa riêng khối giữa hai marker beesky trong AGENTS.md và CLAUDE.md, phần mcp_servers.beesky trong .codex/config.toml và tệp .beesky/project.json nếu không còn dùng. Không xóa thiết lập khác. Giữ hồ sơ cần lưu theo quy định dự án.
+
+## Bảo toàn dữ liệu khi deploy
+
+Với ứng dụng có dữ liệu cần giữ, dùng `beesky start` kèm `--persistent`. Xem [hướng dẫn kiểm tra DB và backup](PERSISTENCE.md) trước khi giao việc. Với task cũ chạy lại `beesky prepare` để bổ sung mẫu đánh giá.

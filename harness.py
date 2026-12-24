@@ -10,6 +10,7 @@ from planning import plan_errors
 from security_gate import evaluate_security
 from core import git,evaluate, inspect_repo, read, require, valid
 from secret_guard import scan
+from persistence import assess
 
 SIZES = {'desktop':(1440,900), 'tablet':(768,1024), 'mobile':(390,844)}
 STATE = Path(os.getenv('BEESKY_STATE','beesky/state')).resolve()
@@ -95,12 +96,15 @@ def check(security_only=False):
         base=git('rev-parse','--verify','--end-of-options',
                  os.getenv('BEESKY_BASE','origin/main')+'^{commit}').strip()
         findings=scan('range',[base+'..'+head])
+        policy=assess(STATE,task,head,paths)
+        findings.extend(policy['issues'])
         if findings:
             security['status']='BLOCKED'
             security['issues'].extend(findings)
         if security_only:
             require(snapshot()==(head,paths),'Git changed')
             return dict(security, task=task['id'],head=head,human_review_required=True)
+        errors.extend(findings)
         proof=read(STATE/'proof.json')
         require(type(task['ui']) is bool, 'ui')
         require('CI' not in task['criteria'], 'CI')
@@ -135,7 +139,7 @@ def check(security_only=False):
 def main():
     import argparse
     parser=argparse.ArgumentParser()
-    parser.add_argument('mode',choices=['lab','context','checkpoint','skills','explore','architecture','import-reports','security','check','api','mcp','capture','demo'])
+    parser.add_argument('mode',choices=['persistence','lab','context','checkpoint','skills','explore','architecture','import-reports','security','check','api','mcp','capture','demo'])
     parser.add_argument('--name',choices=SKILLS)
     args=parser.parse_args()
     if args.mode=='lab':
@@ -152,13 +156,18 @@ def main():
             return 2
         print(report)
         return 0
-    if args.mode in ('skills','context','checkpoint','architecture','explore','import-reports'):
+    if args.mode in ('persistence','skills','context','checkpoint','architecture','explore','import-reports'):
         try:
             code=0
             if args.mode=='skills':
                 print(skill(args.name) if args.name else '\n'.join(SKILLS))
                 return 0
-            if args.mode=='context':
+            if args.mode=='persistence':
+                head,paths=snapshot()
+                result=assess(STATE,read(STATE/'task.json'),head,paths)
+                require(snapshot()==(head,paths),'Git changed')
+                code=2 if result['issues'] else 0
+            elif args.mode=='context':
                 result=context(STATE)
             elif args.mode=='checkpoint':
                 state=STATE/'session.json'
