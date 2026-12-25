@@ -138,6 +138,33 @@ class Installed(unittest.TestCase):
         self.assertEqual(json.loads(proof.read_text())['head'],self.git('rev-parse','HEAD'))
         self.assertTrue(any(json.loads(p.read_text())['review']['approved'] for p in state.glob('previous-*/proof.json')))
 
+    def test_layout(self):
+        self.cli('init')
+        self.commit()
+        before=self.git('status','--porcelain')
+        self.assertEqual(json.loads(self.cli('layout'))['status'],'SELECT_PROFILE')
+        result=json.loads(self.cli('layout','--profile','feature','--root','frontend/src',
+                                   '--feature','customers','--path','features/customers/hooks/useSave.ts'))
+        self.assertIn('frontend/src/features/customers/hooks/',result['suggestions'])
+        self.assertEqual(self.git('status','--porcelain'),before)
+        self.cli('layout','--root','../app','--profile','clean',code=2)
+        self.cli('layout','--root','frontend/src','--profile','feature','--adopt')
+        self.cli('layout','--root','frontend','--profile','modular','--adopt',code=2)
+        self.cli('layout','--root','frontend/src','--profile','clean','--adopt',code=2)
+        self.git('switch','-qc','customer')
+        self.start()
+        self.assertEqual(json.loads(self.cli('context'))['layout']['frontend/src']['profile'],'feature')
+        dest=self.root/'frontend/src'
+        dest.mkdir()
+        (dest/'loose.ts').write_text('export const x=1')
+        self.commit()
+        self.assertIn('loose source',self.cli('architecture',code=1))
+        self.cli('layout','--path','features/customers/ui/useSave.ts',code=1)
+        (dest/'features/customers/hooks').mkdir(parents=True)
+        (dest/'loose.ts').rename(dest/'features/customers/hooks/useSave.ts')
+        self.commit()
+        self.assertEqual(json.loads(self.cli('architecture'))['issues'],[])
+
     def test_pack_and_plan(self):
         from zipfile import ZipFile
         self.cli('init')
