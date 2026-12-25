@@ -5,6 +5,7 @@ import sys
 import hashlib
 import subprocess
 from pathlib import Path
+import layout
 from automation import SKILLS,skill,context,checkpoint,architecture,write
 from planning import plan_errors
 from security_gate import evaluate_security
@@ -113,6 +114,8 @@ def check(security_only=False):
             errors.extend(origin['issues'])
         if task.get('architecture',False) is not False or (STATE/'architecture.json').exists():
             errors.extend(architecture(read(STATE/'architecture.json'),paths))
+        layout_errors,layout_warnings=layout.enforce(paths)
+        errors.extend(layout_errors)
         if 'fixture' in task:
             errors.extend(exploration_errors(task,head))
         if task['ui']:
@@ -121,7 +124,7 @@ def check(security_only=False):
                     errors.append('Thiếu nhận xét '+key)
             errors += ui_errors(task,head)
         require(snapshot() == (head,paths), 'Git changed')
-        return {'github':origin,'security':security,'status':'BLOCKED' if security['status']=='BLOCKED' else ('FAILED' if errors else 'REVIEW_READY'),
+        return {'github':origin,'security':security,'layout_warnings':layout_warnings,'status':'BLOCKED' if security['status']=='BLOCKED' else ('FAILED' if errors else 'REVIEW_READY'),
                 'task':task['id'],'head':head,'issues':errors,
                 'ui_required':task['ui'],'human_review_required':True}
     except (SyntaxError,RecursionError,ValueError, TypeError, KeyError, AttributeError, OSError, subprocess.SubprocessError) as e:
@@ -178,8 +181,12 @@ def main():
                 result=import_reports(STATE,snapshot()[0])
                 code=int(any(result.values()))
             else:
-                errors=architecture(read(STATE/'architecture.json'),snapshot()[1])
-                result={'issues':errors}
+                head,paths=snapshot()
+                errors,warnings=layout.enforce(paths)
+                if (STATE/'architecture.json').exists() or not os.getenv('BEESKY_LAYOUT') or read(STATE/'task.json').get('architecture'):
+                    errors.extend(architecture(read(STATE/'architecture.json'),paths))
+                require(snapshot()==(head,paths),'Git changed')
+                result={'issues':errors,'warnings':warnings}
                 code=int(bool(errors))
             print(json.dumps(result,ensure_ascii=False))
             return code

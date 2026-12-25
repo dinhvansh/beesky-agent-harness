@@ -2,6 +2,10 @@
 
 [Roadmap](ROADMAP.md) · [Hướng dẫn bàn giao](docs/HANDOFF.md) · [Security Gate](SECURITY-GATE.md) · [CI](../../actions)
 
+## Kiến trúc thư mục
+
+Chạy `beesky layout` để nhận diện mô hình, xem vị trí đề xuất và kiểm tra đường dẫn trước khi thêm file. [Chọn quy tắc cho từng thư mục nguồn](docs/LAYOUT.md).
+
 ## Skill và phân tích nghiệp vụ
 
 Bản 0.6 có 14 skill dùng chung. Chạy `beesky skills` để liệt kê, `beesky pack /path/to/skills.zip` để nhập gói riêng ngoài Git và `beesky context` để chọn theo task. Với nghiệp vụ cần xác nhận, thêm `--require-plan` khi tạo task rồi chạy `beesky plan`. [Cách nhập, chọn và kiểm tra độ phủ](docs/SKILLS.md).
