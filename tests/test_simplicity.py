@@ -65,3 +65,15 @@ class Simplicity(unittest.TestCase):
             code += ''.join(f'    if x == {i*5+j}: return x\n' for j in range(5))
         Path('many.py').write_text(code)
         self.assertEqual(self.report()['warnings'], [])
+
+    def test_git_inter_hunk_context_keeps_additions_separate(self):
+        git('config', 'diff.interHunkContext', '30')
+        middle = ''.join(f'x = {i}\n' for i in range(25))
+        target = Path('example.py')
+        target.write_text(middle)
+        self.base = self.commit('unchanged middle')
+        before = ''.join(f'if x == {i}: pass\n' for i in range(5))
+        after = ''.join(f'if x == {i}: pass\n' for i in range(5, 15))
+        target.write_text(before + middle + after)
+        self.assertEqual(self.report()['warnings'],
+                         [dict(rule='branches', path='example.py', line=40)])

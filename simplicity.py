@@ -88,7 +88,7 @@ def source_patch(start, head, path):
     if not mode.startswith('100') or int(size) > 256_000:
         return None
     patch = git('diff', '--no-ext-diff', '--no-textconv', '--no-color',
-                '--no-renames', '-U0', start, head, '--', spec)
+                '--no-renames', '-U0', '--inter-hunk-context=0', start, head, '--', spec)
     if any(row.startswith('Binary files ') for row in patch.splitlines()):
         return None
     return patch
