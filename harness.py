@@ -10,6 +10,7 @@ from planning import plan_errors
 from security_gate import evaluate_security
 from core import git,evaluate, inspect_repo, read, require, valid
 from secret_guard import scan
+from simplicity import review as simplicity_review
 
 SIZES = {'desktop':(1440,900), 'tablet':(768,1024), 'mobile':(390,844)}
 STATE = Path(os.getenv('BEESKY_STATE','beesky/state')).resolve()
@@ -120,8 +121,9 @@ def check(security_only=False):
                 if not valid(proof['review'].get(key)):
                     errors.append('Thiếu nhận xét '+key)
             errors += ui_errors(task,head)
+        simplicity = simplicity_review(base, head, paths)
         require(snapshot() == (head,paths), 'Git changed')
-        return {'github':origin,'security':security,'status':'BLOCKED' if security['status']=='BLOCKED' else ('FAILED' if errors else 'REVIEW_READY'),
+        return {'simplicity':simplicity,'github':origin,'security':security,'status':'BLOCKED' if security['status']=='BLOCKED' else ('FAILED' if errors else 'REVIEW_READY'),
                 'task':task['id'],'head':head,'issues':errors,
                 'ui_required':task['ui'],'human_review_required':True}
     except (SyntaxError,RecursionError,ValueError, TypeError, KeyError, AttributeError, OSError, subprocess.SubprocessError) as e:

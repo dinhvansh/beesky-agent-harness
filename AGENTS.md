@@ -22,3 +22,7 @@ Khi sửa bộ cài, chạy python -m pip install . trong môi trường riêng 
 ## Skill và kế hoạch 0.6
 
 Đọc docs/SKILLS.md. Không đưa gói riêng, đường dẫn cá nhân, quy tắc nội bộ hoặc dữ liệu dự án khác vào Git. Chỉ dùng fixture giả cho CI. Kế hoạch không thay bằng chứng kiểm thử. Phải thử cả trường hợp thiếu ca hoặc còn câu hỏi khi thay đổi điều kiện nghiệm thu.
+
+## Giữ code dễ bảo trì
+
+Trước khi sửa, đọc skills/architecture/SKILL.md và tìm cách dùng lại code hiện có. Sau khi sửa, tự rà soát diff theo skills/review/SKILL.md, chạy lại test và chuyển cho người duyệt độc lập. Đọc cảnh báo simplicity theo docs/SKILLS.md. Không tự duyệt hoặc thay đổi tiêu chí để hết cảnh báo.

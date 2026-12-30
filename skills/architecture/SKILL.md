@@ -6,3 +6,9 @@ description: Duyệt ranh giới module, phụ thuộc và ngoại lệ kiến t
 1. Chọn quy tắc glob và deny trong architecture.json do chủ dự án cung cấp. Đặt architecture=true trong task.
 2. Chạy python "$H/harness.py" architecture. Đối chiếu dòng báo lỗi với import. Chuyển phụ thuộc về lớp được phép. Với TS/JS kiểm tra thủ công alias, comment và re-export vì công cụ chỉ đọc mẫu văn bản.
 3. Kiểm thử cả hành vi và giới hạn mới. Ngoại lệ phải chỉ rõ file, module, ticket, reviewer và ngày hết hạn. Không tự cấp ngoại lệ.
+
+## Trước khi viết code
+
+- Tìm luồng tương tự và nơi gọi trong repo. Ghi vào kế hoạch thành phần có thể dùng lại, cách sửa nhỏ nhất đáp ứng tiêu chí và test bảo vệ hành vi.
+- Ưu tiên KISS và YAGNI. Giải thích nhu cầu hiện tại nếu thêm dependency, interface, factory hoặc lớp trung gian. Giữ ranh giới phân quyền và giao dịch.
+- Áp dụng DRY khi các đoạn code cùng một quy tắc và cần thay đổi cùng nhau. Tránh gom hai nghiệp vụ chỉ vì chúng giống cú pháp.
