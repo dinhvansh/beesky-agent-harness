@@ -103,41 +103,73 @@ class Workflow(unittest.TestCase):
 class Reviews(unittest.TestCase):
     def setUp(self):
         self.head='a'*40
-        self.policy=dict(repository='demo/app',base='main',pr=3,workflow='ci.yml',reviewers=['qa'])
+        self.base='b'*40
+        self.policy=dict(repository='demo/app',base='main',pr=3,workflow='ci.yml')
         repo={'full_name':'demo/app'}
-        self.pr=dict(head=dict(repo=repo,sha=self.head),base=dict(repo=repo,ref='main'),user=dict(login='dev'),state='open')
+        self.pr=dict(head=dict(repo=repo,sha=self.head),
+                     base=dict(repo=repo,ref='main',sha=self.base),
+                     user=dict(login='dev',id=123),state='open',draft=False)
         self.runs=[dict(id=12,head_sha=self.head,path='ci.yml',event='pull_request',repository=repo,
                         pull_requests=[dict(number=3)],status='completed',conclusion='success')]
-        self.reviews=[dict(user=dict(login='qa',type='User'),commit_id=self.head,state='APPROVED')]
+        self.reviews=[]
+        self.state=dict(commit_sha=self.head,status='completed',
+                        has_any_findings=False,has_unresolved_findings=False)
+        self.bot=dict(login='chatgpt-codex-connector[bot]',id=199175422,type='Bot')
 
-    def result(self):
+    def comment(self):
+        return dict(user=self.bot,body='<!-- codex-pull-request-review-summary -->\n'
+                    +'<!-- codex-review-state:v1 '+json.dumps(dict(code_review=self.state))+' -->')
+
+    def result(self, comments=None):
         def fetch(path):
-            if path.endswith('/permission'):
-                return {'permission':getattr(self,'permission','write')}
             if 'reviews?' in path:
                 return self.reviews
+            if 'comments?' in path:
+                return [self.comment()] if comments is None else comments
             if '/actions/' in path:
                 return {'total_count':len(self.runs),'workflow_runs':self.runs}
             return self.pr
-        return verify(self.policy,self.head,'qa',fetch)['issues']
+        return verify(self.policy,self.head,fetch,base_sha=self.base)['issues']
 
-    def test_ok(self):
+    def test_ok_without_human_approval(self):
         self.assertFalse(self.result())
-    def test_revoked_permission(self):
-        self.permission='read'
-        self.assertTrue(self.result())
-    def test_old_review(self):
-        self.reviews[0]['commit_id']='old'
-        self.assertTrue(self.result())
-    def test_revoked(self):
-        self.reviews.append(dict(self.reviews[0],state='DISMISSED'))
-        self.assertTrue(self.result())
+    def test_pending_or_old_review(self):
+        for change in (dict(status='in_progress'),dict(commit_sha='c'*40)):
+            with self.subTest(change=change):
+                original=self.state.copy()
+                self.state.update(change)
+                self.assertTrue(self.result())
+                self.state=original
+    def test_findings(self):
+        for key in ('has_any_findings','has_unresolved_findings'):
+            self.state[key]=True
+            self.assertTrue(self.result())
+            self.state[key]=False
     def test_untrusted(self):
-        self.policy['reviewers']=['another']
+        self.bot['id']=123
+        self.assertTrue(self.result())
+    def test_no_summary_or_duplicate(self):
+        self.assertTrue(self.result([]))
+        self.assertTrue(self.result([self.comment(),self.comment()]))
+    def test_malformed_summary(self):
+        comment=self.comment()
+        comment['body']=comment['body'].replace('"completed"','invalid-json')
+        self.assertTrue(self.result([comment]))
+    def test_human_requests_changes(self):
+        self.reviews.append(dict(user=dict(login='qa'),state='CHANGES_REQUESTED'))
         self.assertTrue(self.result())
     def test_self(self):
-        self.pr['user']['login']='QA'
-        self.assertTrue(self.result())
+        self.pr['user']['id']=self.bot['id']
+        with self.assertRaises(ValueError):
+            self.result()
+    def test_base_changed_or_draft(self):
+        self.pr['base']['sha']='c'*40
+        with self.assertRaises(ValueError):
+            self.result()
+        self.pr['base']['sha']=self.base
+        self.pr['draft']=True
+        with self.assertRaises(ValueError):
+            self.result()
     def test_new_failure(self):
         self.runs.append(dict(self.runs[0],id=13,conclusion='failure'))
         self.assertTrue(self.result())
