@@ -32,6 +32,13 @@ def evaluate_security(state,task,head):
         require(set(data['checks'].keys())==set(DOMAINS),'checks')
         if not independent(data['reviewer'],task['author']) or data['approved'] is not True:
             issues.append('Chưa có duyệt bảo mật độc lập')
+        if task.get('github') or (state/'github.json').exists():
+            from verified_reports import trusted, compare
+            from core import read
+            try:
+                compare(data,head,trusted(read(state/'github.json'),head))
+            except (ValueError,KeyError,TypeError,AttributeError,OSError,RecursionError):
+                blocked.append('Unverified or expired CI evidence')
         today=datetime.now(timezone.utc).date()
         for key in DOMAINS:
             section=data['checks'][key]

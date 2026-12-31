@@ -112,6 +112,8 @@ class Reviews(unittest.TestCase):
 
     def result(self):
         def fetch(path):
+            if path.endswith('/permission'):
+                return {'permission':getattr(self,'permission','write')}
             if 'reviews?' in path:
                 return self.reviews
             if '/actions/' in path:
@@ -121,6 +123,9 @@ class Reviews(unittest.TestCase):
 
     def test_ok(self):
         self.assertFalse(self.result())
+    def test_revoked_permission(self):
+        self.permission='read'
+        self.assertTrue(self.result())
     def test_old_review(self):
         self.reviews[0]['commit_id']='old'
         self.assertTrue(self.result())
