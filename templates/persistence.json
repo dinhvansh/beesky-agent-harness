@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "",
+  "head": "",
+  "scope": "database",
+  "migration": false,
+  "reviewer": "",
+  "approved": false,
+  "reason": "",
+  "decisions": {},
+  "reports": {
+    "db_commit": "",
+    "recreate_readback": "",
+    "write_failure": "",
+    "scheduled_backup": "",
+    "backup_alert": "",
+    "isolated_restore": ""
+  }
+}
