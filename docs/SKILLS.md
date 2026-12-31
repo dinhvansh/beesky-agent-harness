@@ -58,7 +58,7 @@ Chỉ client MCP chạy qua beesky mcp có beesky_route và bộ riêng. beesky_
 
 ## Rà soát độ phức tạp
 
-Chạy `beesky check` trên commit sạch với hồ sơ task. Đọc `simplicity.warnings` trước khi duyệt. Cảnh báo không thay đổi trạng thái, exit code hay yêu cầu review độc lập. Nếu thiếu kết quả, kiểm tra lỗi hồ sơ hoặc Git trước.
+Chạy `beesky check` trên commit sạch với hồ sơ task. Đọc `simplicity.warnings` trước khi duyệt. Cảnh báo không tự kết luận code sai. Nếu có cảnh báo hoặc file bị bỏ qua, hồ sơ review phải có kết luận cho từng mục; thiếu hồ sơ thì BLOCKED, xác nhận cần sửa thì FAILED. Nếu thiếu kết quả, kiểm tra lỗi hồ sơ hoặc Git trước.
 
 | Rule | Dấu hiệu cần xem |
 |---|---|
@@ -69,4 +69,25 @@ Chạy `beesky check` trên commit sạch với hồ sơ task. Đọc `simplicit
 
 Đối chiếu path và line với commit đang xét. Với duplicate, original chỉ nơi xuất hiện trước. Mỗi file báo tối đa một lần cho mỗi loại. Bộ kiểm tra dùng diff từ merge-base, chỉ tính phần thêm của Python, JS/JSX/MJS, TS/TSX và Go. Đây là ước lượng theo văn bản. Chuỗi và bình luận có thể gây báo nhầm, nhiều hàm có thể nằm trong cùng đoạn. Không suy ra điểm cyclomatic hay cognitive theo hàm. Tìm trùng với code cũ khi review thủ công.
 
-Trạng thái complete áp dụng cho các đuôi hỗ trợ. partial liệt kê skipped khi vượt 40 file nguồn, file lớn hơn 256.000 byte, liên kết hoặc dữ liệu nhị phân. unavailable báo lỗi đọc Git. Với hai trạng thái sau, đọc thêm diff thủ công. Không đưa mã nguồn vào kết quả.
+Trạng thái complete áp dụng cho các đuôi hỗ trợ. partial liệt kê skipped khi vượt 40 file nguồn, file lớn hơn 256.000 byte, liên kết hoặc dữ liệu nhị phân. unavailable báo lỗi đọc Git. Với partial, duyệt thủ công từng file bị bỏ qua. Với unavailable, phải sửa lỗi phân tích và chạy lại; không dùng ngoại lệ để bỏ qua. Không đưa mã nguồn vào kết quả.
+
+### Quality gate cho simplicity
+
+Chạy `beesky check`. Nếu `simplicity_gate.items` không rỗng, người duyệt độc lập ghi vào `proof.json` ở ngoài repo, dưới `review.simplicity`:
+
+```json
+{
+  "report_digest": "<simplicity_gate.report_digest>",
+  "decisions": [
+    {
+      "decision": "accepted",
+      "reason": "Lý do cần thiết cho yêu cầu hiện tại hoặc kết quả kiểm tra thủ công",
+      "evidence": "Đường dẫn test, vị trí diff hoặc bằng chứng cụ thể"
+    }
+  ]
+}
+```
+
+Mỗi quyết định theo đúng thứ tự của `simplicity_gate.items`, gồm cả mục skipped. Dùng `changes_required` nếu phát hiện vấn đề thực tế; sửa và chạy lại trên HEAD mới. Không chấp nhận một mục chỉ vì ít dòng, cũng không yêu cầu refactor chỉ vì nhiều dòng. Không tự điền thay người duyệt. Report digest ràng buộc base, HEAD, task và kết quả; thay đổi bất kỳ thành phần nào yêu cầu duyệt lại. Với báo cáo sạch, vẫn cần review độc lập thông thường. Khi bật kiểm chứng GitHub, người duyệt đối chiếu cả danh sách quyết định và thêm nguyên dòng `BeeSky-Simplicity: <simplicity_gate.receipt>` vào approval thực tế, trên HEAD hiện tại. Receipt ràng buộc toàn bộ quyết định và tên người duyệt, không phải chữ ký độc lập khi chạy offline. File hồ sơ phải nằm ngoài quyền ghi của tác giả. Không sửa hồ sơ đã duyệt để lách gate.
+
+Tính năng này chặn REVIEW_READY của BeeSky, không tự thiết lập ruleset hoặc chặn nút Merge GitHub. Các tín hiệu tự động hiện chỉ là cảnh báo heuristic; người duyệt vẫn phải kiểm tra dependency, abstraction, code chết và tái sử dụng kể cả báo cáo sạch.

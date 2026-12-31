@@ -12,7 +12,7 @@ from security_gate import evaluate_security
 from core import git,evaluate, inspect_repo, read, require, valid
 from secret_guard import scan
 from persistence import assess
-from simplicity import review as simplicity_review
+from simplicity import review as simplicity_review, review_gate
 
 SIZES = {'desktop':(1440,900), 'tablet':(768,1024), 'mobile':(390,844)}
 STATE = Path(os.getenv('BEESKY_STATE','beesky/state')).resolve()
@@ -112,10 +112,14 @@ def check(security_only=False):
         require('CI' not in task['criteria'], 'CI')
         errors = evaluate(task, proof, head, paths)+security["issues"]
         errors.extend(plan_errors(STATE,task))
+        simplicity = simplicity_review(base, head, paths)
+        simplicity_gate = review_gate(simplicity, base, head, task['id'], proof['review'])
+        errors.extend(simplicity_gate['issues'])
         origin=None
         if task.get('github',False) is not False or (STATE/'github.json').exists():
             from provenance import verify
-            origin=verify(read(STATE/'github.json'),head,proof['review']['by'])
+            origin=verify(read(STATE/'github.json'),head,proof['review']['by'],
+                          simplicity_receipt=simplicity_gate['receipt'])
             errors.extend(origin['issues'])
         if task.get('architecture',False) is not False or (STATE/'architecture.json').exists():
             errors.extend(architecture(read(STATE/'architecture.json'),paths))
@@ -128,9 +132,8 @@ def check(security_only=False):
                 if not valid(proof['review'].get(key)):
                     errors.append('Thiếu nhận xét '+key)
             errors += ui_errors(task,head)
-        simplicity = simplicity_review(base, head, paths)
         require(snapshot() == (head,paths), 'Git changed')
-        return {'simplicity':simplicity,'github':origin,'security':security,'layout_warnings':layout_warnings,'status':'BLOCKED' if security['status']=='BLOCKED' else ('FAILED' if errors else 'REVIEW_READY'),
+        return {'simplicity':simplicity,'simplicity_gate':simplicity_gate,'github':origin,'security':security,'layout_warnings':layout_warnings,'status':'BLOCKED' if security['status']=='BLOCKED' or simplicity_gate['status']=='BLOCKED' else ('FAILED' if errors else 'REVIEW_READY'),
                 'task':task['id'],'head':head,'issues':errors,
                 'ui_required':task['ui'],'human_review_required':True}
     except (SyntaxError,RecursionError,ValueError, TypeError, KeyError, AttributeError, OSError, subprocess.SubprocessError) as e:

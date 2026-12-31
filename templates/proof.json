@@ -12,6 +12,10 @@
     "approved": false,
     "evidence": "",
     "visual": "",
-    "exploratory": ""
+    "exploratory": "",
+    "simplicity": {
+      "report_digest": "",
+      "decisions": []
+    }
   }
 }
