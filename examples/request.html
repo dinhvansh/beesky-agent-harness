@@ -16,5 +16,24 @@ team.onclick=()=>show(teams.hidden);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){show(false);team.focus()}});
 teams.onclick=e=>{if(e.target.tagName==='BUTTON'){team.textContent=e.target.textContent;show(false)}}
 document.querySelector('#clear').onclick=()=>{team.textContent='Chọn phòng ban ▾';place.value='';msg.textContent='';show(false)}
-document.querySelector('#send').onclick=()=>{show(false);msg.textContent=team.textContent.includes('▾')?'Vui lòng chọn phòng ban':!place.value.trim()?'Vui lòng nhập điểm đến':'Đã gửi đề nghị'};
+// Synthetic lab only. A retry uses the same draft id until the form is reset.
+const saved = () => JSON.parse(sessionStorage.getItem('lab-requests') || '[]');
+const draft = () => sessionStorage.getItem('lab-draft') || '1';
+document.querySelector('#clear').addEventListener('click', () => {
+  sessionStorage.setItem('lab-draft', String(Number(draft()) + 1));
+});
+document.querySelector('#send').onclick = () => {
+  show(false);
+  if (team.textContent.includes('▾')) return msg.textContent='Vui lòng chọn phòng ban';
+  if (!place.value.trim()) return msg.textContent='Vui lòng nhập điểm đến';
+  const rows = saved();
+  const existing = rows.find(row => row.id === draft());
+  if (!existing) {
+    rows.push({id:draft(), team:team.textContent, place:place.value.trim()});
+    sessionStorage.setItem('lab-requests', JSON.stringify(rows));
+  } else if (existing.team !== team.textContent || existing.place !== place.value.trim()) {
+    return msg.textContent='Chọn Làm lại để tạo đề nghị mới';
+  }
+  msg.textContent='Đã gửi đề nghị';
+};
 </script></html>

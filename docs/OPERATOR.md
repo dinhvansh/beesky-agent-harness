@@ -11,7 +11,7 @@ Sau khi cài theo README, từ gốc Harness thực hiện các lệnh sau. Lệ
 
 Lab tìm các nút, ô nhập và menu đang hiện trên một trang HTML tự chứa. Công cụ tải lại trang giữa các phép thử, thử Tab, Escape, khoảng trắng, click hoặc tap, kiểm tra tràn khung, nhãn trạng thái mở và điểm chạm. Tối đa 12 thao tác mỗi kích thước, có giới hạn thời gian. Bộ thử cố tình thêm một quy tắc CSS vào bản tạm, yêu cầu phát hiện lỗi ở mobile rồi chạy lại bản gốc. Mã thoát 0 chỉ khi phát hiện đúng lỗi và kiểm tra lại đạt. Đây là heuristic, chưa có model tự suy luận về hình ảnh hoặc tự sửa mã sản phẩm.
 
-Pilot dùng Git tạm, hồ sơ CI, người duyệt và bảo mật giả. Nó thử gửi khi thiếu phòng ban, nhập khoảng trắng, chọn phòng ban, gửi và đặt lại biểu mẫu. Bài thử còn xóa một ảnh để kiểm tra trạng thái BLOCKED. Không lưu dữ liệu vào ERP.
+Pilot dùng Git tạm, hồ sơ CI, người duyệt và bảo mật giả. Nó thử gửi khi thiếu phòng ban, nhập khoảng trắng, chọn phòng ban, gửi và đặt lại biểu mẫu. Trong cùng phiên trình duyệt, bấm gửi nhiều lần rồi tải lại chỉ tạo một đề nghị. Chọn Làm lại rồi gửi cùng nội dung tạo đề nghị thứ hai. Dữ liệu giả chỉ nằm trong sessionStorage của trang thử. Pilot kiểm tra thiếu trình duyệt phải trả BLOCKED. Bài thử còn xóa một ảnh để kiểm tra trạng thái BLOCKED. Không lưu dữ liệu vào ERP.
 
 ## Công việc trên repo khác
 
@@ -46,3 +46,9 @@ Bandit phải có metrics, results và errors rỗng. pip-audit cần dependenci
 ## Giới hạn
 
 JS/TS không phân giải alias, import động phức tạp hoặc comment. Review thủ công vẫn cần thiết. Dữ liệu demo, cấu hình mẫu, ảnh, báo cáo và kết quả kiểm thử trên repo này không chứng minh trạng thái của E-Office hay bot bên ngoài.
+
+## Kiểm tra Paperclip và bot cục bộ
+
+Chạy `python tests/paperclip_lab.py` trong môi trường kiểm thử cô lập, có Node, Git, Gitleaks, gói Python của BeeSky và cổng loopback 8765 trống. Đặt PAPERCLIP_ROOT tới checkout Paperclip tin cậy đã cài phụ thuộc và TSX_CLI tới tệp cli.mjs của tsx. Không dùng token hoặc dữ liệu thật. Bài thử nạp trực tiếp process adapter của Paperclip, gọi lệnh check cố định trong repo tạm và so sánh trạng thái cùng số lỗi với handler bot qua REST. Không khởi động lịch hay gửi tin ra dịch vụ bên ngoài.
+
+Đã kiểm thử với Paperclip 19998d672ad2417b199adf75c593ee326457057e. Ba cặp trạng thái và mã thoát là REVIEW_READY (0), FAILED (1), BLOCKED (2). Người gửi không được phép và lệnh khác !qa không nhận kết quả. Kiểm thử này không xác minh danh tính trên nền tảng nhắn tin bên ngoài.
