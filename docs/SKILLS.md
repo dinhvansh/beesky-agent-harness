@@ -73,7 +73,7 @@ Trạng thái complete áp dụng cho các đuôi hỗ trợ. partial liệt kê
 
 ### Quality gate cho simplicity
 
-Chạy `beesky check`. Nếu `simplicity_gate.items` không rỗng, người duyệt độc lập ghi vào `proof.json` ở ngoài repo, dưới `review.simplicity`:
+Chạy `beesky check`. Nếu `simplicity_gate.items` không rỗng, agent review độc lập ghi vào `proof.json` ở ngoài repo, dưới `review.simplicity`:
 
 ```json
 {
@@ -88,6 +88,6 @@ Chạy `beesky check`. Nếu `simplicity_gate.items` không rỗng, người duy
 }
 ```
 
-Mỗi quyết định theo đúng thứ tự của `simplicity_gate.items`, gồm cả mục skipped. Dùng `changes_required` nếu phát hiện vấn đề thực tế; sửa và chạy lại trên HEAD mới. Không chấp nhận một mục chỉ vì ít dòng, cũng không yêu cầu refactor chỉ vì nhiều dòng. Không tự điền thay người duyệt. Report digest ràng buộc base, HEAD, task và kết quả; thay đổi bất kỳ thành phần nào yêu cầu duyệt lại. Với báo cáo sạch, vẫn cần review độc lập thông thường. Khi bật kiểm chứng GitHub, người duyệt đối chiếu cả danh sách quyết định và thêm nguyên dòng `BeeSky-Simplicity: <simplicity_gate.receipt>` vào approval thực tế, trên HEAD hiện tại. Receipt ràng buộc toàn bộ quyết định và tên người duyệt, không phải chữ ký độc lập khi chạy offline. File hồ sơ phải nằm ngoài quyền ghi của tác giả. Không sửa hồ sơ đã duyệt để lách gate.
+Mỗi quyết định theo đúng thứ tự của `simplicity_gate.items`, gồm cả mục skipped. Dùng `changes_required` nếu phát hiện vấn đề thực tế; sửa và chạy lại trên HEAD mới. Không chấp nhận một mục chỉ vì ít dòng, cũng không yêu cầu refactor chỉ vì nhiều dòng. Không tự điền thay người duyệt. Report digest ràng buộc base, HEAD, task và kết quả; thay đổi bất kỳ thành phần nào yêu cầu duyệt lại. Với báo cáo sạch, vẫn cần review độc lập thông thường. Khi bật kiểm chứng GitHub, phải có Codex review thật trên HEAD hiện tại. Receipt chỉ ràng buộc nội dung hồ sơ cục bộ; không cần GitHub human approval hoặc marker trong approval. Codex review không chứng thực nội dung proof.json ngoài repo; đối chiếu quyết định với diff và bằng chứng, đưa nội dung không nhạy cảm vào PR trước khi yêu cầu review. File hồ sơ phải nằm ngoài quyền ghi của tác giả. Không sửa hồ sơ đã duyệt để lách gate.
 
 Tính năng này chặn REVIEW_READY của BeeSky, không tự thiết lập ruleset hoặc chặn nút Merge GitHub. Các tín hiệu tự động hiện chỉ là cảnh báo heuristic; người duyệt vẫn phải kiểm tra dependency, abstraction, code chết và tái sử dụng kể cả báo cáo sạch.
