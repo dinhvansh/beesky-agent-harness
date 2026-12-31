@@ -74,7 +74,7 @@ def architecture(policy,paths):
             file=Path(filename)
             if not file.match(rule['glob']) or not file.exists():
                 continue
-            require(not file.is_symlink() and file.resolve().is_relative_to(Path.cwd()),'scope')
+            require(not file.is_symlink() and file.resolve().is_relative_to(Path.cwd().resolve()),'scope')
             require(file.suffix in ('.py','.ts','.tsx','.js','.jsx','.mjs'),'unsupported language')
             for line,module in imports(file):
                 if not any(module==d or module.startswith((d+'.',d+'/')) for d in rule['deny']):

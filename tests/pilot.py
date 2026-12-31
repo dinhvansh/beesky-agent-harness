@@ -29,6 +29,13 @@ def run(folder):
             raise RuntimeError(mode,proc.returncode,proc.stdout,proc.stderr)
         print(mode,code,flush=True)
         return json.loads(proc.stdout) if proc.stdout else None
+    chrome=env.get('BEESKY_CHROME')
+    env['BEESKY_CHROME']=str(folder/'missing-browser')
+    call('capture',2)
+    assert not (state/'ui/run.json').exists()
+    env.pop('BEESKY_CHROME')
+    if chrome:
+        env['BEESKY_CHROME']=chrome
     call('capture',0)
     call('check',2)
     call('explore',0)

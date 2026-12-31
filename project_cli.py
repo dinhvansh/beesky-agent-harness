@@ -54,7 +54,7 @@ def need(ok, explanation):
 
 
 def git(*args):
-    return subprocess.check_output(['git',*args],timeout=10,stderr=subprocess.PIPE,
+    return subprocess.check_output(['git',*args],timeout=10,stderr=subprocess.PIPE,stdin=subprocess.DEVNULL,
                                    encoding='utf-8').strip()
 
 
@@ -225,7 +225,8 @@ def invoke(mode,rest=(),state=None,base=None,capture=False):
     if base:
         env['BEESKY_BASE']=base
     return subprocess.run([sys.executable,str(ROOT/'harness.py'),mode,*rest],env=env,
-                          capture_output=capture,timeout=75 if capture else None)
+                          capture_output=capture,stdin=subprocess.DEVNULL if capture else None,
+                          timeout=75 if capture else None)
 
 
 def check_now():
