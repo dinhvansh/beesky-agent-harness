@@ -45,7 +45,7 @@ checks. Run beesky checkpoint after each fix. Respect stop=true.
 Run beesky secrets staged before committing. Scan history before publishing.
 After committing changes run beesky prepare before collecting fresh evidence.
 Run beesky report and tell the user the status, evidence path and unmet
-criteria. Missing evidence is BLOCKED. Do not auto-merge or deploy.
+criteria. Missing evidence is BLOCKED. For GitHub PRs, merge only when CI,\nBeeSky quality gates and the genuine Codex review on current HEAD pass.\nNo human GitHub approval is required. Never deploy.
 """ + "\n" + planning.PERSISTENCE_RULE + "\n" + END
 TOML = '[mcp_servers.beesky]\ncommand = "beesky"\nargs = ["mcp"]'
 ID = re.compile(r'[A-Za-z0-9][A-Za-z0-9_-]{0,79}')
@@ -344,7 +344,7 @@ article{{background:white;padding:4%;border-radius:14px;margin:1em 0}}b{{color:#
 <article><strong>Cần xử lý</strong><ul>{issues or '<li>Đối chiếu bằng chứng trước khi duyệt</li>'}</ul></article>
 <article><strong>Khai báo trong hồ sơ</strong><ul>{''.join(rows)}</ul></article>
 <p>Giao diện · {'Bắt buộc kiểm tra' if task['ui'] else 'Không thuộc phạm vi khai báo'}</p>
-<p>Bản chụp tại lúc chạy lệnh. Không thay thế phê duyệt độc lập.</p></html>"""
+<p>Bản chụp tại lúc chạy lệnh. Không thay thế kết quả Codex review hoặc bằng chứng nghiệm thu.</p></html>"""
     dest=state/'report.html'
     put(dest,page.encode())
     print(dest)

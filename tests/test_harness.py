@@ -21,6 +21,10 @@ class Tests(unittest.TestCase):
     def test_review(self):
         self.p['review']['by']=' Dev-01 '
         self.assertTrue(self.check())
+    def test_github_review_does_not_require_local_approval(self):
+        self.p['review'].update(by='',approved=False,evidence='')
+        self.assertFalse(h.evaluate(self.t,self.p,'demo123',['frontend/requests/a.ts'],github_review=True))
+        self.assertTrue(self.check())
     def test_missing(self):
         del self.p['checks']['Thao tác ở 390px']
         self.assertTrue(self.check())

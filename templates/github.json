@@ -1,1 +1,1 @@
-{"controller_sha":"replace-with-approved-main-sha","report_run":0,"repository":"owner/repo","pr":1,"base":"main","workflow":".github/workflows/ci.yml","reviewers":["replace-with-trusted-reviewer"]}
+{"controller_sha":"replace-with-approved-main-sha","report_run":0,"repository":"owner/repo","pr":1,"base":"main","workflow":".github/workflows/ci.yml"}

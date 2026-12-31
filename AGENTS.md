@@ -3,7 +3,7 @@
 1. Đọc hướng dẫn của repo đích, trạng thái Git, PR và CI hiện có. Đọc state/handoff.md nếu có. Đối chiếu HEAD trước khi dùng kết quả cũ.
 2. Chọn một việc trong state/task.json. Thống nhất trước phạm vi, vai trò và tiêu chí. Không tự mở rộng phạm vi, thay tiêu chí hoặc tự duyệt để vượt kiểm tra.
 3. Xem agents/roles.md và workflows/review.md. Chạy kiểm thử theo tài liệu ứng dụng. Nếu không chạy được, ghi rõ phần còn thiếu.
-4. Dùng dữ liệu giả. Không ghi ERP, không đưa khóa hay dữ liệu riêng vào log. Không tự merge, deploy hoặc bật lịch chạy.
+4. Dùng dữ liệu giả. Không ghi ERP, không đưa khóa hay dữ liệu riêng vào log. Chỉ merge khi CI, Codex review đúng HEAD và quality gate đạt; không deploy hoặc bật lịch chạy.
 5. Lưu bàn giao theo templates/handoff.md. Khi tiếp tục phiên, kiểm tra bằng chứng trên commit hiện tại.
 
 ## Bổ sung 0.2
@@ -29,7 +29,7 @@ Mọi phần mềm lưu dữ liệu nghiệp vụ phải dùng cơ sở dữ li�
 
 ## Giữ code dễ bảo trì
 
-Trước khi sửa, đọc skills/architecture/SKILL.md và tìm cách dùng lại code hiện có. Sau khi sửa, tự rà soát diff theo skills/review/SKILL.md, chạy lại test và chuyển cho người duyệt độc lập. Đọc cảnh báo simplicity theo docs/SKILLS.md. Không tự duyệt hoặc thay đổi tiêu chí để hết cảnh báo.
+Trước khi sửa, đọc skills/architecture/SKILL.md và tìm cách dùng lại code hiện có. Sau khi sửa, tự rà soát diff theo skills/review/SKILL.md, chạy lại test và chuyển cho Codex review độc lập. Đọc cảnh báo simplicity theo docs/SKILLS.md. Không tự duyệt hoặc thay đổi tiêu chí để hết cảnh báo.
 
 ## Codex Code Review Guidelines
 
@@ -41,4 +41,4 @@ Review the actual changes against the applicable repository rules, acceptance cr
 - Correctness and evidence: flag regressions, incompatible changes without a migration path, missing regression tests where a concrete failure could escape, stale HEAD evidence, or fabricated approvals. The reviewer must not manufacture a CI result, approve their own work, or treat demo evidence as real.
 - Check the existing simplicity report, including skipped files; its textual heuristics are advisory, not a verdict. Disposition every reported finding and skipped file with concrete justification and evidence in the trusted proof, bound to the current report; unresolved or missing dispositions block handoff. Review the surrounding code and architecture policy manually. Distinguish blocking P0/P1/P2 defects from non-blocking P3 suggestions; a confirmed security, data loss, correctness or policy violation blocks merge regardless of label.
 
-For GitHub-backed tasks with simplicity findings, the independent approval must include the exact BeeSky-Simplicity receipt after verifying the dispositions. For the merge decision see [docs/CODE-REVIEW.md](docs/CODE-REVIEW.md). Codex comments/reactions are not GitHub approvals. Require successful CI and an independent authorized review of the current diff, with blocking findings addressed; never self-approve, auto-merge or deploy.
+For GitHub-backed tasks, require successful CI, BeeSky quality gates and a completed clean Codex review from the genuine connector on the current HEAD. No human GitHub approval is required. Missing, stale, pending or unrecognized review evidence blocks merge. Address all findings and unresolved threads; request another review after changes. An authorized agent may merge only when all gates pass; never fabricate a review or deploy. See [docs/CODE-REVIEW.md](docs/CODE-REVIEW.md).

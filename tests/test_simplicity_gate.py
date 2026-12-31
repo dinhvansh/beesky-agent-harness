@@ -1,7 +1,6 @@
 import unittest
 
 from simplicity import review_gate
-from provenance import verify
 
 
 class SimplicityGate(unittest.TestCase):
@@ -67,33 +66,3 @@ class SimplicityGate(unittest.TestCase):
         self.review['by'] = 'another'
         self.assertNotEqual(changed, self.gate()['receipt'])
 
-    def test_github_requires_receipt_on_actual_current_approval(self):
-        self.accept()
-        receipt = self.gate()['receipt']
-        repo = 'owner/repo'
-        policy = dict(repository=repo, pr=1, workflow='ci.yml', base='main',
-                      reviewers=['reviewer'])
-        pr = dict(base=dict(repo=dict(full_name=repo), ref='main'),
-                  head=dict(repo=dict(full_name=repo), sha=self.head),
-                  state='open', user=dict(login='author'))
-        run = dict(id=1, head_sha=self.head, path='ci.yml', event='pull_request',
-                   repository=dict(full_name=repo), pull_requests=[dict(number=1)],
-                   status='completed', conclusion='success')
-        approval = dict(user=dict(login='reviewer', type='User'), state='APPROVED',
-                        commit_id=self.head, body='')
-        responses = {repo+'/pulls/1': pr,
-                     f'{repo}/actions/runs?head_sha={self.head}&event=pull_request&per_page=100':
-                         dict(total_count=1, workflow_runs=[run]),
-                     repo+'/pulls/1/reviews?per_page=100': [approval],
-                     repo+'/collaborators/reviewer/permission': dict(permission='write')}
-        def check():
-            return verify(policy, self.head, 'reviewer', fetch=responses.__getitem__,
-                          simplicity_receipt=receipt)['issues']
-        self.assertTrue(check())
-        approval['body'] = 'BeeSky-Simplicity: '+receipt
-        self.assertFalse(check())
-        approval['commit_id'] = 'b'*40
-        self.assertTrue(check())
-        approval['commit_id'] = self.head
-        approval['body'] = 'not BeeSky-Simplicity: '+receipt
-        self.assertTrue(check())
