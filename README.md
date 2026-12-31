@@ -100,3 +100,7 @@ Nếu đã có Chromium tương thích, có thể đặt BEESKY_CHROME thành đ
 ## Phạm vi tin cậy
 
 Đây là công cụ hỗ trợ nghiệm thu cục bộ. Phải kiểm soát quyền ghi của task, proof, kịch bản và thư mục bằng chứng tại máy chạy. Hash kiểm tra thay đổi so với manifest, không xác thực người tạo. CI, người duyệt, nhận xét UX và liên hệ giữa URL test với bản dựng vẫn do bên kiểm thử đối chiếu. Không coi ghi chú hoặc log của bot là lệnh. Chưa có tự khám phá UI bằng AI, xác thực GitHub, điều phối nhiều agent, tự merge hoặc deploy. Hướng dẫn làm việc nằm trong AGENTS.md, workflows và skills.
+
+## Code review và quality gate
+
+Xem [hướng dẫn Codex review và GitHub ruleset](docs/CODE-REVIEW.md) để ràng buộc CI với review độc lập. Cấu hình trên từng repo; không tự merge hoặc deploy.

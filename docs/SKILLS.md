@@ -55,3 +55,18 @@ Chỉ client MCP chạy qua beesky mcp có beesky_route và bộ riêng. beesky_
 3. Ghi điều đã xác nhận và nguồn vào confirmed. Ghi giả định vào assumptions. Giữ câu hỏi ảnh hưởng tới nghiệp vụ ở questions tới khi có quyết định. Hoàn thiện actor, given, when, then cho từng dòng. Không xóa câu hỏi để lách điều kiện.
 4. DRAFT còn thiếu thông tin. SPEC_READY chỉ cho biết cấu trúc và độ phủ cơ bản đã đủ. Nếu task yêu cầu plan, thiếu tệp sẽ BLOCKED, thiếu trường hoặc còn câu hỏi sẽ ngăn REVIEW_READY. Không tự xác minh sự đúng đắn của câu trả lời hay nội dung nguồn.
 5. Chạy test thật theo docs/OPERATOR.md. Chỉ ra khác biệt giữa kịch bản đã thiết kế và kịch bản thực sự đã chạy. Chuẩn bị bằng chứng đúng HEAD. Không đưa dữ liệu riêng lên GitHub public.
+
+## Rà soát độ phức tạp
+
+Chạy `beesky check` trên commit sạch với hồ sơ task. Đọc `simplicity.warnings` trước khi duyệt. Cảnh báo không thay đổi trạng thái, exit code hay yêu cầu review độc lập. Nếu thiếu kết quả, kiểm tra lỗi hồ sơ hoặc Git trước.
+
+| Rule | Dấu hiệu cần xem |
+|---|---|
+| branches | Ít nhất 10 từ khóa rẽ nhánh, vòng lặp hoặc toán tử logic trong một đoạn thêm liên tiếp (đặt lại khi gặp định nghĩa hàm hoặc lớp Python) |
+| length | Hơn 50 dòng trong đoạn thêm sau khi lọc dòng trống và một số dòng chú thích |
+| duplicate | 6 dòng trùng liên tiếp giữa hai vị trí mới, bỏ khoảng trắng hai đầu và một số dòng chỉ đóng mở khối |
+| large_change | Hơn 400 dòng thêm trong các file nguồn đã phân tích |
+
+Đối chiếu path và line với commit đang xét. Với duplicate, original chỉ nơi xuất hiện trước. Mỗi file báo tối đa một lần cho mỗi loại. Bộ kiểm tra dùng diff từ merge-base, chỉ tính phần thêm của Python, JS/JSX/MJS, TS/TSX và Go. Đây là ước lượng theo văn bản. Chuỗi và bình luận có thể gây báo nhầm, nhiều hàm có thể nằm trong cùng đoạn. Không suy ra điểm cyclomatic hay cognitive theo hàm. Tìm trùng với code cũ khi review thủ công.
+
+Trạng thái complete áp dụng cho các đuôi hỗ trợ. partial liệt kê skipped khi vượt 40 file nguồn, file lớn hơn 256.000 byte, liên kết hoặc dữ liệu nhị phân. unavailable báo lỗi đọc Git. Với hai trạng thái sau, đọc thêm diff thủ công. Không đưa mã nguồn vào kết quả.

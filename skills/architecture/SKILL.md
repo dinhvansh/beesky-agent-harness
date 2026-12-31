@@ -8,3 +8,9 @@ description: Duyệt ranh giới module, phụ thuộc và ngoại lệ kiến t
 3. Kiểm thử cả hành vi và giới hạn mới. Ngoại lệ phải chỉ rõ file, module, ticket, reviewer và ngày hết hạn. Không tự cấp ngoại lệ.
 
 Trước khi thêm file, chạy beesky layout. Đọc docs/LAYOUT.md, kiểm tra module tương tự và thử --path. Với repo nhiều ứng dụng chỉ định --root cho từng phần. Chỉ bật --adopt theo quyết định của chủ dự án. Không tự di chuyển code cũ. Sau commit chạy beesky architecture và beesky check. Xem layout_warnings để xử lý file lớn và trùng lặp.
+
+## Trước khi viết code
+
+- Tìm luồng tương tự và nơi gọi trong repo. Ghi vào kế hoạch thành phần có thể dùng lại, cách sửa nhỏ nhất đáp ứng tiêu chí và test bảo vệ hành vi.
+- Ưu tiên KISS và YAGNI. Giải thích nhu cầu hiện tại nếu thêm dependency, interface, factory hoặc lớp trung gian. Giữ ranh giới phân quyền và giao dịch.
+- Áp dụng DRY khi các đoạn code cùng một quy tắc và cần thay đổi cùng nhau. Tránh gom hai nghiệp vụ chỉ vì chúng giống cú pháp.
