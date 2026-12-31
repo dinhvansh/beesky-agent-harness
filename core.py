@@ -10,7 +10,7 @@ def require(condition, message):
 def valid(value):
     return isinstance(value, str) and bool(value.strip())
 
-def evaluate(task, proof, head, paths):
+def evaluate(task, proof, head, paths, *, github_review=False):
     require(all(valid(task[k]) for k in ('id','goal','author')), 'Thiếu thông tin công việc')
     for k in ('allow','criteria'):
         items = task[k]
@@ -28,7 +28,7 @@ def evaluate(task, proof, head, paths):
         if record.get('pass') is not True or not valid(record.get('evidence')):
             errors.append('Cần kiểm tra · '+key)
     review = proof['review']
-    if (review.get('approved') is not True or not valid(review.get('by'))
+    if not github_review and (review.get('approved') is not True or not valid(review.get('by'))
         or review['by'].strip().casefold() == task['author'].strip().casefold()
         or not valid(review.get('evidence'))):
         errors.append('Thiếu xác nhận review độc lập')
