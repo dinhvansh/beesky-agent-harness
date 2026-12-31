@@ -1,10 +1,12 @@
 """Advisory review of committed additions. Never emit source text."""
+import hashlib
+import json
 import re
 import subprocess
 from collections import deque
 from pathlib import PurePosixPath
 
-from core import git
+from core import git, valid
 
 SOURCE = {'.py', '.js', '.ts', '.jsx', '.tsx', '.mjs', '.go'}
 DECISION = re.compile(r'\b(?:if|elif|for|while|case|catch|except|and|or)\b|&&|\|\|')
@@ -115,3 +117,45 @@ def review(base, head, paths):
         return dict(status='partial' if skipped else 'complete', warnings=warnings, skipped=skipped)
     except (OSError, ValueError, subprocess.SubprocessError):
         return dict(status='unavailable', warnings=warnings, skipped=skipped)
+
+
+def review_gate(report, base, head, task, review):
+    """Require a trusted reviewer to disposition each finding, not a metric cutoff."""
+    items = [{'finding': warning} for warning in report['warnings']]
+    items.extend({'skipped': path} for path in report['skipped'])
+    def fingerprint(value):
+        return hashlib.sha256(json.dumps(value, sort_keys=True, ensure_ascii=True,
+                                        separators=(',', ':')).encode()).hexdigest()
+    binding = dict(base=base, head=head, task=task, report=report)
+    digest = fingerprint(binding)
+    result = dict(status='PASS', report_digest=digest, items=items,
+                  receipt=None, issues=[])
+    if report['status'] not in ('complete', 'partial'):
+        result.update(status='BLOCKED', issues=['Simplicity · phân tích chưa khả dụng'])
+        return result
+    if not items:
+        return result
+
+    record = review.get('simplicity')
+    if not isinstance(record, dict) or record.get('report_digest') != digest:
+        result.update(status='BLOCKED', issues=['Simplicity · thiếu review đúng báo cáo hiện tại'])
+        return result
+    decisions = record.get('decisions')
+    if not isinstance(decisions, list) or len(decisions) != len(items):
+        result.update(status='BLOCKED', issues=['Simplicity · cần giải trình từng mục'])
+        return result
+    for index, decision in enumerate(decisions, 1):
+        if (not isinstance(decision, dict)
+                or decision.get('decision') not in ('accepted', 'changes_required')
+                or not valid(decision.get('reason'))
+                or not valid(decision.get('evidence'))):
+            result['status'] = 'BLOCKED'
+            result['issues'].append(f'Simplicity · mục {index} thiếu kết luận hoặc bằng chứng')
+        elif decision['decision'] == 'changes_required':
+            if result['status'] != 'BLOCKED':
+                result['status'] = 'FAILED'
+            result['issues'].append(f'Simplicity · mục {index} cần sửa')
+    if result['status'] == 'PASS':
+        result['receipt'] = fingerprint(dict(report_digest=digest, decisions=decisions,
+                                             reviewer=review.get('by')))
+    return result
