@@ -29,6 +29,18 @@ def run(folder):
             raise RuntimeError(mode,proc.returncode,proc.stdout,proc.stderr)
         print(mode,code,flush=True)
         return json.loads(proc.stdout) if proc.stdout else None
+    # Only the two reviewed writes in the synthetic form may store test state.
+    findings=call('persistence',2)['findings']
+    lines=(repo/'request.html').read_text(encoding='utf8').splitlines()
+    expected={"sessionStorage.setItem('lab-draft', String(Number(draft()) + 1));",
+              "sessionStorage.setItem('lab-requests', JSON.stringify(rows));"}
+    assert len(findings)==2
+    assert all(f['path']=='request.html' and f['rule']=='browser-write' for f in findings)
+    assert {lines[f['line']-1].strip() for f in findings} == expected
+    path=state/'persistence.json'
+    decisions={f['key']:dict(purpose='fixture',reason='Lab only, per-tab synthetic draft') for f in findings}
+    write(path,dict(read(path),decisions=decisions))
+    call('persistence',0)
     chrome=env.get('BEESKY_CHROME')
     env['BEESKY_CHROME']=str(folder/'missing-browser')
     call('capture',2)
