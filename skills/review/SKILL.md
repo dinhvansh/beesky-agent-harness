@@ -9,3 +9,9 @@ description: Review độc lập và xử lý phản hồi dựa trên bằng ch
 4. Bàn giao danh sách còn mở, mức độ, SHA và rủi ro cần chủ dự án quyết định. Không tự merge.
 
 5. Với phần mềm có dữ liệu cần giữ, đối chiếu quy tắc trong skill data. Kiểm tra DB sau khi thay container, đối soát migration, backup tự động ngoài máy deploy, cảnh báo và biên bản khôi phục thử. Thiếu bằng chứng thì báo BLOCKED trước phát hành, kể cả khi CI xanh.
+
+## Đơn giản hóa trước khi bàn giao
+
+1. Tác giả đọc lại diff, loại bỏ phần ngoài yêu cầu, code chết và lớp chỉ chuyển tiếp không có nhiệm vụ riêng. Chạy lại test hồi quy và cập nhật bằng chứng trên SHA mới.
+2. Người duyệt độc lập đối chiếu mục simplicity của beesky check với diff. Tìm logic có sẵn, nhánh lồng nhau, thay đổi dependency và abstraction dư thừa kể cả khi không có cảnh báo. Kiểm tra thủ công phần bỏ qua hoặc chưa phân tích được.
+3. Ghi vị trí, phương án đơn giản hơn hoặc lý do giữ nguyên và test xác nhận trong nhận xét review. Không tách hàm hay gộp nghiệp vụ chỉ để giảm chỉ số.

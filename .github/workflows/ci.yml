@@ -35,6 +35,23 @@ jobs:
         with:
           python-version: '3.12'
           cache: pip
+      - name: Review added source lines
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          python - <<'PY'
+          import json, os
+          from core import git
+          from simplicity import review
+          base, head = os.environ['BASE_SHA'], os.environ['HEAD_SHA']
+          paths = git('diff', '--no-renames', '--name-only', '-z', base+'...'+head, '--').split('\0')[:-1]
+          report = review(base, head, paths)
+          print(json.dumps(report))
+          if report['warnings'] or report['status'] != 'complete':
+              print('::warning::Review simplicity findings in this step before approval.')
+          PY
       - name: Unit tests and simulated security decisions
         run: |
           python -m unittest discover -s tests -v
