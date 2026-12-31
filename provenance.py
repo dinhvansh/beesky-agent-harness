@@ -20,7 +20,7 @@ def github(path):
     with build_opener(NoRedirect()).open(req,timeout=8) as res:
         return json.load(res)
 
-def verify(policy,head,claimed,fetch=github):
+def verify(policy,head,claimed,fetch=github,*,simplicity_receipt=None):
     repo=policy['repository']
     number=policy['pr']
     require(re.fullmatch(r'[\w.-]+/[\w.-]+',repo) and '..' not in repo and
@@ -60,4 +60,9 @@ def verify(policy,head,claimed,fetch=github):
     elif not re.fullmatch(r'[a-z0-9-]+',who) or fetch(
             f'{repo}/collaborators/{who}/permission')['permission'] not in ('admin','maintain','write'):
         errors.append('Reviewer lacks write access')
+    elif simplicity_receipt is not None:
+        marker = 'BeeSky-Simplicity: '+simplicity_receipt
+        body = vote.get('body') or ''
+        if marker not in body.splitlines():
+            errors.append('Simplicity · review GitHub thiếu xác nhận đúng hồ sơ')
     return {'run':run['id'],'issues':errors}
