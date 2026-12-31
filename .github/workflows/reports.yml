@@ -1,0 +1,48 @@
+name: BeeSky protected reports
+on:
+  workflow_dispatch:
+    inputs:
+      head:
+        description: Full commit SHA from the same repository
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  reports:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          path: controller
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install scanners outside the target
+        run: |
+          set -euo pipefail
+          python -m pip install bandit==1.8.6 pip-audit==2.9.0
+          cd "$RUNNER_TEMP"
+          curl -fsSL https://github.com/gitleaks/gitleaks/releases/download/v8.28.0/gitleaks_8.28.0_linux_x64.tar.gz -o gl.tgz
+          echo 'a65b5253807a68ac0cafa4414031fd740aeb55f54fb7e55f386acb52e6a840eb  gl.tgz' | sha256sum -c -
+          tar -xzf gl.tgz gitleaks
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.head }}
+          path: target
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Scan without executing target code
+        env:
+          TARGET_HEAD: ${{ inputs.head }}
+        run: python controller/collect_ci.py target summary.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: beesky-reports-${{ github.run_attempt }}
+          path: summary.json
+          if-no-files-found: error
+          retention-days: 7

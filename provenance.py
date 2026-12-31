@@ -9,11 +9,14 @@ class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self,*args):
         return None
 
-def github(path):
+def request(path):
     headers={'Accept':'application/vnd.github+json','User-Agent':'beesky-local'}
     if os.getenv('BEESKY_GITHUB_TOKEN'):
         headers['Authorization']='Bearer '+os.environ['BEESKY_GITHUB_TOKEN']
-    req=Request('https://api.github.com/repos/'+path,headers=headers)
+    return Request('https://api.github.com/repos/'+path,headers=headers)
+
+def github(path):
+    req=request(path)
     with build_opener(NoRedirect()).open(req,timeout=8) as res:
         return json.load(res)
 
@@ -54,4 +57,7 @@ def verify(policy,head,claimed,fetch=github):
         or vote.get('commit_id')!=head or vote['user'].get('type')!='User'
         or any(r['state']=='CHANGES_REQUESTED' for r in votes.values())):
         errors.append('Thiếu review GitHub độc lập trên HEAD hoặc còn yêu cầu sửa')
+    elif not re.fullmatch(r'[a-z0-9-]+',who) or fetch(
+            f'{repo}/collaborators/{who}/permission')['permission'] not in ('admin','maintain','write'):
+        errors.append('Reviewer lacks write access')
     return {'run':run['id'],'issues':errors}
