@@ -15,3 +15,5 @@ description: Review độc lập và xử lý phản hồi dựa trên bằng ch
 1. Tác giả đọc lại diff, loại bỏ phần ngoài yêu cầu, code chết và lớp chỉ chuyển tiếp không có nhiệm vụ riêng. Chạy lại test hồi quy và cập nhật bằng chứng trên SHA mới.
 2. Người duyệt độc lập đối chiếu mục simplicity của beesky check với diff. Tìm logic có sẵn, nhánh lồng nhau, thay đổi dependency và abstraction dư thừa kể cả khi không có cảnh báo. Kiểm tra thủ công phần bỏ qua hoặc chưa phân tích được.
 3. Ghi vị trí, phương án đơn giản hơn hoặc lý do giữ nguyên và test xác nhận trong nhận xét review. Không tách hàm hay gộp nghiệp vụ chỉ để giảm chỉ số.
+
+4. Khi simplicity_gate có items, người duyệt ghi từng kết luận và bằng chứng theo docs/SKILLS.md; thiếu hoặc sai digest không được bàn giao. Nếu dùng GitHub, đối chiếu hồ sơ và ghi receipt vào approval đúng HEAD. Không dùng ngưỡng để buộc chia hàm hoặc lớp.
