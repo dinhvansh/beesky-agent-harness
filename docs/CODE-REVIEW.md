@@ -4,7 +4,7 @@
 
 - Codex Code Review sử dụng mục `Codex Code Review Guidelines` tại gốc `AGENTS.md`. Quy tắc riêng của repo ứng dụng nằm trong AGENTS.md tương ứng; không lấy quy tắc repo khác làm chuẩn.
 - `BeeSky CI / verify` trên PR chạy quét Gitleaks lịch sử, kiểm thử đơn vị, security demo, onboarding, tích hợp browser/CLI/REST/bot/MCP, kiểm tra Python boundaries và ca UI/pilot giả lập. Tên check thực tế trên GitHub là `verify` (app GitHub Actions).
-- Simplicity trong job verify và beesky check là cảnh báo, không đổi exit code. Xem [SKILLS.md](SKILLS.md) để biết ngưỡng và giới hạn. Không biến heuristic số dòng thành cổng chặn vì kết quả có thể dương tính giả.
+- Simplicity trong job verify là cảnh báo; beesky check yêu cầu quyết định theo từng mục cảnh báo và skipped, có bằng chứng đúng báo cáo. Thiếu thì BLOCKED, xác nhận cần sửa thì FAILED. Xem [SKILLS.md](SKILLS.md) để biết ngưỡng và giới hạn. Không biến heuristic số dòng thành cổng chặn vì kết quả có thể dương tính giả.
 - Ở repo ứng dụng đã cài BeeSky, dùng cấu hình github=true và templates/github.json do chủ dự án giữ ở state tin cậy, xem [OPERATOR.md](OPERATOR.md). Kiểm tra từ checkout sạch, đúng HEAD. Không khai khống approval hoặc dùng hồ sơ lab làm chứng cứ thật.
 
 ## Quyết định merge
@@ -13,7 +13,7 @@
 |---|---|---|
 | CI | Check verify thành công trên PR hiện tại, base đã cập nhật | Chặn |
 | Security và architecture | CI hiện có, policy đúng repo, người duyệt xem diff và rủi ro chưa được test | Chặn nếu vi phạm hoặc chưa đủ bằng chứng |
-| Simplicity | Đọc warnings/skipped và đối chiếu diff, nêu cách đơn giản hơn hoặc lý do giữ nguyên | Chặn vấn đề có tác động đã xác nhận; không chặn chỉ vì ngưỡng |
+| Simplicity | Đối chiếu diff, ghi quyết định và bằng chứng từng mục theo [SKILLS.md](SKILLS.md). Khi dùng GitHub, approval phải có receipt đúng hồ sơ | Chặn nếu thiếu kết luận hoặc có vấn đề xác nhận; không chặn chỉ vì ngưỡng |
 | Codex | Xem kết quả review của connector cho đúng HEAD; sau khi sửa yêu cầu lại bằng @codex review | Chờ nếu chưa có bằng chứng review |
 | Review độc lập | Reviewer có quyền ghi, khác tác giả, review đúng diff mới nhất, không còn blocking finding hoặc thread chưa xử lý | Chặn |
 | Merge | Chủ dự án/người được phép chọn merge sau khi đủ các điều kiện | Không deploy; không tự cấp quyền bỏ qua |
