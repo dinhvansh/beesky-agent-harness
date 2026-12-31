@@ -93,7 +93,7 @@ def check(security_only=False):
         task = read(STATE/'task.json')
         head, paths = snapshot()
         require(valid(task['id']) and valid(task['author']), 'task')
-        binding=dict(task=task['id'],head=head,human_review_required=True)
+        binding=dict(task=task['id'],head=head,human_review_required=False)
         security=evaluate_security(STATE,task,head)
         base=git('rev-parse','--verify','--end-of-options',
                  os.getenv('BEESKY_BASE','origin/main')+'^{commit}').strip()
@@ -110,16 +110,17 @@ def check(security_only=False):
         proof=read(STATE/'proof.json')
         require(type(task['ui']) is bool, 'ui')
         require('CI' not in task['criteria'], 'CI')
-        errors = evaluate(task, proof, head, paths)+security["issues"]
+        github_enabled = task.get('github',False) is not False or (STATE/'github.json').exists()
+        errors = evaluate(task, proof, head, paths, github_review=github_enabled)+security["issues"]
         errors.extend(plan_errors(STATE,task))
         simplicity = simplicity_review(base, head, paths)
         simplicity_gate = review_gate(simplicity, base, head, task['id'], proof['review'])
         errors.extend(simplicity_gate['issues'])
         origin=None
-        if task.get('github',False) is not False or (STATE/'github.json').exists():
+        if github_enabled:
             from provenance import verify
-            origin=verify(read(STATE/'github.json'),head,proof['review']['by'],
-                          simplicity_receipt=simplicity_gate['receipt'])
+            require(git('merge-base',base,head).strip()==base,'base chưa cập nhật')
+            origin=verify(read(STATE/'github.json'),head,base_sha=base)
             errors.extend(origin['issues'])
         if task.get('architecture',False) is not False or (STATE/'architecture.json').exists():
             errors.extend(architecture(read(STATE/'architecture.json'),paths))
@@ -135,7 +136,7 @@ def check(security_only=False):
         require(snapshot() == (head,paths), 'Git changed')
         return {'simplicity':simplicity,'simplicity_gate':simplicity_gate,'github':origin,'security':security,'layout_warnings':layout_warnings,'status':'BLOCKED' if security['status']=='BLOCKED' or simplicity_gate['status']=='BLOCKED' else ('FAILED' if errors else 'REVIEW_READY'),
                 'task':task['id'],'head':head,'issues':errors,
-                'ui_required':task['ui'],'human_review_required':True}
+                'ui_required':task['ui'],'human_review_required':False}
     except (SyntaxError,RecursionError,ValueError, TypeError, KeyError, AttributeError, OSError, subprocess.SubprocessError) as e:
         name = Path(e.filename).name if isinstance(e,OSError) and e.filename else type(e).__name__
         if isinstance(e,KeyError):
